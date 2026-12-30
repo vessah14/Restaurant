@@ -157,8 +157,13 @@ export default function Navbarre2 () {
             hidden
             lg:flex
             items-center
-            gap-14
-            lg:ml-12
+            gap-3
+            xl:gap-10
+            ml-3
+            xl:ml-12
+            whitespace-nowrap
+            text-sm
+            xl:text-base
             '
             onMouseLeave={handleLeave}
           >
@@ -168,7 +173,8 @@ export default function Navbarre2 () {
               className='
               relative
               flex
-              gap-8
+              gap-3
+              xl:gap-8
               '
             >
               {/* BARRE ANIMEE */}
@@ -200,7 +206,7 @@ export default function Navbarre2 () {
                   className={`
                   relative
                   py-2
-                  text-[15px]
+                  xl:text-[15px]
                   font-medium
                   transition-all
                   duration-300
@@ -223,7 +229,7 @@ export default function Navbarre2 () {
 
             {/* BOUTONS */}
 
-            <div className='flex items-center gap-6'>
+            <div className='flex items-center gap-3 xl:gap-6'>
               {estConnecte ? (
                 <AvatarUtilisateur />
               ) : (
@@ -243,7 +249,8 @@ export default function Navbarre2 () {
               <Link
                 to='/Reserver'
                 className='
-                px-8
+                px-5
+                xl:px-8
                 py-3
                 rounded-2xl
                 font-semibold

@@ -114,6 +114,15 @@ namespace Backend.Services
                 trEn.Question = dto.QuestionEn;
                 trEn.Reponse = dto.ReponseEn;
             }
+            else if (!string.IsNullOrWhiteSpace(dto.QuestionEn) || !string.IsNullOrWhiteSpace(dto.ReponseEn))
+            {
+                faq.Traductions.Add(new FaqTraduction
+                {
+                    Langue = "en",
+                    Question = dto.QuestionEn,
+                    Reponse = dto.ReponseEn
+                });
+            }
 
             await _context.SaveChangesAsync();
 

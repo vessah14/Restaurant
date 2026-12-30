@@ -162,8 +162,13 @@ export default function Navbarre () {
             hidden
             lg:flex
             items-center
-            gap-14
-            lg:ml-12
+            gap-3
+            xl:gap-10
+            ml-3
+            xl:ml-12
+            whitespace-nowrap
+            text-sm
+            xl:text-base
             '
             onMouseLeave={hideBar}
           >
@@ -174,7 +179,8 @@ export default function Navbarre () {
               relative
               flex
               items-center
-              gap-8
+              gap-3
+              xl:gap-8
 
               ${navbar ? 'text-black' : 'text-white'}
               `}
@@ -227,7 +233,7 @@ export default function Navbarre () {
 
             {/* Boutons */}
 
-            <div className='flex items-center gap-6'>
+            <div className='flex items-center gap-3 xl:gap-6'>
               <LanguageSwitcher dark={!navbar} />
               {estConnecte ? (
                 <AvatarUtilisateur />
@@ -249,7 +255,8 @@ export default function Navbarre () {
               <Link
                 to='/Reserver'
                 className='
-                px-8
+                px-5
+                xl:px-8
                 py-3
                 rounded-2xl
                 text-black
@@ -312,7 +319,7 @@ export default function Navbarre () {
 
       <DisclosurePanel
         className='
-        sm:hidden
+        lg:hidden
         bg-white/90
         backdrop-blur-lg
         '

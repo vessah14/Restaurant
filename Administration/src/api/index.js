@@ -115,7 +115,7 @@ export const platsApi = {
 
 export const faqApi = {
   // Récupérer toutes les FAQ
-  getAll: () => api.get("/api/Faq"),
+  getAll: (langue = 'fr') => api.get(`/api/Faq?langue=${langue}`),
 
   // Créer une FAQ
   creer: (donnees) => api.post("/api/Faq", donnees),

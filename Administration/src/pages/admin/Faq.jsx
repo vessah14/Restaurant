@@ -1,17 +1,26 @@
 import { useState, useEffect } from 'react'
 import { Plus, X } from 'lucide-react'
 import { faqApi } from '../../api'
+import AppModal from '../../components/AppModal'
+
+const FORMULAIRE_VIDE = {
+  questionFr: '',
+  reponseFr: '',
+  questionEn: '',
+  reponseEn: ''
+}
 
 function Faq1 () {
   const [faqs, setFaqs] = useState([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
-  const [formData, setFormData] = useState({
-    questionFr: '',
-    reponseFr: '',
-    questionEn: '',
-    reponseEn: ''
-  })
+  const [formData, setFormData] = useState(FORMULAIRE_VIDE)
+  const [faqEnEdition, setFaqEnEdition] = useState(null)
+  const [ouvertureId, setOuvertureId] = useState(null)
+  const [enregistrement, setEnregistrement] = useState(false)
+  const [erreurFormulaire, setErreurFormulaire] = useState('')
+  const [faqASupprimer, setFaqASupprimer] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
 
   useEffect(() => {
     chargerFaqs()
@@ -23,6 +32,9 @@ function Faq1 () {
       setFaqs(data)
     } catch (error) {
       console.error('Erreur lors du chargement des FAQs', error)
+      setMessageErreur(
+        'La liste des questions n’a pas pu être chargée. Rechargez la page.'
+      )
     } finally {
       setLoading(false)
     }
@@ -35,24 +47,26 @@ function Faq1 () {
 
   const handleSubmit = async e => {
     e.preventDefault()
+    setErreurFormulaire('')
+    setEnregistrement(true)
     try {
-      await faqApi.creer({
-        ordreAffichage: faqs.length + 1,
-        questionFr: formData.questionFr,
-        reponseFr: formData.reponseFr,
-        questionEn: formData.questionEn,
-        reponseEn: formData.reponseEn
-      })
+      if (faqEnEdition) {
+        await faqApi.modifier(faqEnEdition.id, {
+          ordreAffichage: faqEnEdition.ordreAffichage,
+          ...formData
+        })
+      } else {
+        await faqApi.creer({ ordreAffichage: faqs.length + 1, ...formData })
+      }
       await chargerFaqs()
-      setShowModal(false)
-      setFormData({
-        questionFr: '',
-        reponseFr: '',
-        questionEn: '',
-        reponseEn: ''
-      })
+      closeModal()
     } catch (error) {
-      console.error('Erreur lors de la création de la FAQ', error)
+      console.error("Erreur lors de l'enregistrement de la FAQ", error)
+      setErreurFormulaire(
+        'La question n’a pas été enregistrée. Vos textes sont toujours là : vérifiez la connexion, puis réessayez.'
+      )
+    } finally {
+      setEnregistrement(false)
     }
   }
 
@@ -62,6 +76,9 @@ function Faq1 () {
       await chargerFaqs()
     } catch (error) {
       console.error('Erreur lors de la suppression de la FAQ', error)
+      setMessageErreur(
+        'La question n’a pas été supprimée. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -69,14 +86,37 @@ function Faq1 () {
     setShowModal(true)
   }
 
+  const openEditModal = async faq => {
+    setOuvertureId(faq.id)
+    try {
+      const anglais = (await faqApi.getAll('en')).find(f => f.id === faq.id)
+      if (!anglais) throw new Error('Question introuvable')
+      // Sans traduction, l'API renvoie le texte français : on laisse le champ vide
+      const texteAnglais = champ =>
+        anglais[champ] === faq[champ] ? '' : anglais[champ]
+      setFormData({
+        questionFr: faq.question,
+        reponseFr: faq.reponse,
+        questionEn: texteAnglais('question'),
+        reponseEn: texteAnglais('reponse')
+      })
+      setFaqEnEdition(faq)
+      setShowModal(true)
+    } catch (error) {
+      console.error("Erreur lors de l'ouverture de la FAQ", error)
+      setMessageErreur(
+        'La question n’a pas pu être ouverte. Vérifiez la connexion, puis réessayez.'
+      )
+    } finally {
+      setOuvertureId(null)
+    }
+  }
+
   const closeModal = () => {
     setShowModal(false)
-    setFormData({
-      questionFr: '',
-      reponseFr: '',
-      questionEn: '',
-      reponseEn: ''
-    })
+    setFaqEnEdition(null)
+    setErreurFormulaire('')
+    setFormData(FORMULAIRE_VIDE)
   }
 
   if (loading) {
@@ -99,6 +139,7 @@ function Faq1 () {
         </div>
         <button
           onClick={openModal}
+          disabled={ouvertureId !== null}
           className='w-full sm:w-auto flex items-center justify-center gap-1.5 rounded-[10px] bg-[#D9A15C] px-[18px] py-2.5 text-sm font-bold text-[#1A1D24] hover:bg-[#cd934f] transition-colors'
         >
           <Plus size={16} /> Ajouter une question
@@ -127,11 +168,15 @@ function Faq1 () {
             </div>
 
             <div className='flex items-center gap-2.5 shrink-0 pl-9 sm:pl-0'>
-              <button className='flex-1 sm:flex-none rounded-lg border border-[#E2DCCB] bg-white px-4 py-2 text-[13px] font-semibold text-[#1A1D24] hover:bg-[#F7F4EC] transition-colors'>
-                Modifier
+              <button
+                onClick={() => openEditModal(f)}
+                disabled={ouvertureId !== null}
+                className='flex-1 sm:flex-none rounded-lg border border-[#E2DCCB] bg-white px-4 py-2 text-[13px] font-semibold text-[#1A1D24] hover:bg-[#F7F4EC] transition-colors disabled:opacity-50'
+              >
+                {ouvertureId === f.id ? 'Ouverture...' : 'Modifier'}
               </button>
               <button
-                onClick={() => handleSupprimer(f.id)}
+                onClick={() => setFaqASupprimer(f)}
                 aria-label='Supprimer la question'
                 className='p-1 text-[#C0554A] hover:text-[#a8483f] transition-colors'
               >
@@ -142,16 +187,17 @@ function Faq1 () {
         ))}
       </div>
 
-      {/* Modal d'ajout */}
+      {/* Modal d'ajout et de modification */}
       {showModal && (
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'>
-          <div className='bg-white rounded-2xl w-full max-w-md p-6'>
+          <div className='bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6'>
             <div className='flex items-center justify-between mb-6'>
               <h2 className='text-lg font-bold text-[#1A1D24]'>
-                Ajouter une FAQ
+                {faqEnEdition ? 'Modifier la question' : 'Ajouter une FAQ'}
               </h2>
               <button
                 onClick={closeModal}
+                aria-label='Fermer'
                 className='p-1 hover:bg-gray-100 rounded-full'
               >
                 <X size={20} />
@@ -213,6 +259,12 @@ function Faq1 () {
                 />
               </div>
 
+              {erreurFormulaire && (
+                <p role='alert' className='text-sm text-[#C0554A]'>
+                  {erreurFormulaire}
+                </p>
+              )}
+
               <div className='flex gap-3 pt-4'>
                 <button
                   type='button'
@@ -223,14 +275,41 @@ function Faq1 () {
                 </button>
                 <button
                   type='submit'
-                  className='flex-1 rounded-lg bg-[#D9A15C] py-2.5 text-sm font-bold text-[#1A1D24] hover:bg-[#cd934f] transition-colors'
+                  disabled={enregistrement}
+                  className='flex-1 rounded-lg bg-[#D9A15C] py-2.5 text-sm font-bold text-[#1A1D24] hover:bg-[#cd934f] transition-colors disabled:opacity-50'
                 >
-                  Ajouter
+                  {enregistrement
+                    ? 'Enregistrement...'
+                    : faqEnEdition
+                    ? 'Enregistrer'
+                    : 'Ajouter'}
                 </button>
               </div>
             </form>
           </div>
         </div>
+      )}
+
+      {faqASupprimer && (
+        <AppModal
+          title='Supprimer la question ?'
+          message={`« ${faqASupprimer.question} » sera supprimée définitivement du site, en français et en anglais.`}
+          cancelLabel='Annuler'
+          confirmLabel='Supprimer'
+          danger
+          onClose={() => setFaqASupprimer(null)}
+          onConfirm={() => {
+            handleSupprimer(faqASupprimer.id)
+            setFaqASupprimer(null)
+          }}
+        />
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
+        />
       )}
     </div>
   )
