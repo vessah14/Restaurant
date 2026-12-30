@@ -11,7 +11,7 @@ const STATUS_OPTIONS = [
 ]
 
 function refFromId (id) {
-  return `LDC-${String(id).padStart(4, '0')}`
+  return `RES-${String(id).padStart(4, '0')}`
 }
 
 function ReservationModal ({ reservation, onClose, onStatusChange, onDelete }) {

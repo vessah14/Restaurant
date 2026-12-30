@@ -40,7 +40,6 @@ jobs:
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://restaurant-sxxt.onrender.com' }}
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://vessah14.github.io' }}
-          VITE_ADMIN_URL: ${{ vars.VITE_ADMIN_URL || 'https://vessah14.github.io/Restaurant/admin/' }}
           VITE_BASE_PATH: /Restaurant/
         run: npm run build
       - name: Install administration dependencies
