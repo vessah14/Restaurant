@@ -59,7 +59,7 @@ export default function Forms1 ({ reservation, setReservation, setStep }) {
                       STEPPER
         ===================================*/}
 
-        <div className='flex justify-center items-center gap-1 mb-20 flex-wrap'>
+        <div className='flex justify-center items-start gap-1 mb-20'>
           {/* Etape 1 */}
 
           <div className='flex flex-col items-center'>
@@ -67,12 +67,12 @@ export default function Forms1 ({ reservation, setReservation, setStep }) {
               1
             </div>
 
-            <span className='mt-3 font-medium text-sm'>
+            <span className='mt-3 text-center font-medium text-sm'>
               {t.reserver.dateHeure}
             </span>
           </div>
 
-          <div className='w-20 h-[1px] bg-gray-300'></div>
+          <div className='mt-5 w-6 sm:w-20 h-[1px] bg-gray-300'></div>
 
           {/* Etape 2 */}
 
@@ -81,12 +81,12 @@ export default function Forms1 ({ reservation, setReservation, setStep }) {
               2
             </div>
 
-            <span className='mt-3 text-sm text-gray-500'>
+            <span className='mt-3 text-center text-sm text-gray-500'>
               {t.reserver.coordonnees}
             </span>
           </div>
 
-          <div className='w-20 h-[1px] bg-gray-300'></div>
+          <div className='mt-5 w-6 sm:w-20 h-[1px] bg-gray-300'></div>
 
           {/* Etape 3 */}
 
@@ -95,7 +95,7 @@ export default function Forms1 ({ reservation, setReservation, setStep }) {
               3
             </div>
 
-            <span className='mt-3 text-sm text-gray-500'>
+            <span className='mt-3 text-center text-sm text-gray-500'>
               {t.reserver.confirmation}
             </span>
           </div>

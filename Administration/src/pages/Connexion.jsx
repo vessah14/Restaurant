@@ -36,7 +36,7 @@ export default function Connexion () {
         {/* Logo/Titre */}
         <div className='text-center mb-8'>
           <h1 className='font-serif text-3xl font-bold text-[#0B1F3A] mb-2'>
-            Les Deux Colombes
+            Resto
           </h1>
           <p className='text-[#8A8471]'>Administration</p>
         </div>
@@ -86,10 +86,6 @@ export default function Connexion () {
             {chargement ? 'Connexion en cours...' : 'Se connecter'}
           </button>
         </form>
-
-        <p className='mt-6 text-center text-xs text-[#8A8471]'>
-          Compte par défaut : ADMIN / Admin123
-        </p>
       </div>
     </div>
   )

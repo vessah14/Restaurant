@@ -4,11 +4,11 @@
 INSERT INTO ContactInfos (Id, Adresse, Telephone, Email, Latitude, Longitude, DateMaj)
 VALUES (
     1,
-    '2, rue de la Colombe, 75004 Paris',
-    '+33 (0)1 46 33 37 08',
-    'contact@lesdeuxcolombes.fr',
-    48.8530,
-    2.3499,
+    '123, rue de l''Exemple, Douala, Cameroun',
+    '+237 600 00 00 00',
+    'contact@resto.example',
+    4.0511,
+    9.7679,
     NOW()
 )
 ON DUPLICATE KEY UPDATE

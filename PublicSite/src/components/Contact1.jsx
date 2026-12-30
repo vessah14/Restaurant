@@ -5,7 +5,8 @@ import { useState } from 'react'
 import { contactMessagesApi } from '../api/contactMessages'
 
 export default function Contact1 () {
-  const adresse = '2, rue de la Colombe, 75004 Paris'
+  // Ville seule : l'adresse fictive pourrait être située chez un vrai établissement
+  const lieuCarte = 'Douala, Cameroun'
   const { t } = useLanguage()
   const horairesLines = t.contact.horairesDetail.split('\n')
 
@@ -37,7 +38,7 @@ export default function Contact1 () {
         message: ''
       })
     } catch {
-      setError("Erreur lors de l'envoi du message. Veuillez réessayer.")
+      setError(t.validation.contactErreur)
     } finally {
       setLoading(false)
     }
@@ -87,7 +88,7 @@ export default function Contact1 () {
                     {t.contact.email}
                   </h2>
                   <p className='mt-2 text-sm text-gray-400'>
-                    contact@lesdeuxcolombes.fr
+                    contact@resto.example
                   </p>
                 </div>
 
@@ -177,7 +178,7 @@ export default function Contact1 () {
                     {t.contact.telephone}
                   </h2>
                   <p className='mt-2 text-sm text-gray-400'>
-                    +33 (0)1 46 33 37 08
+                    +237 600 00 00 00
                   </p>
                 </div>
               </div>
@@ -185,7 +186,7 @@ export default function Contact1 () {
               <div className='flex flex-col justify-center items-center'>
                 <div className='w-full max-w-md sm:max-w-none mt-10 flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6'>
                   <a
-                    href='tel:+33146333708'
+                    href='tel:+237600000000'
                     className='w-full sm:w-auto px-8 py-3 font-semibold rounded-xl border hover:bg-gray-50/10 text-center transition'
                   >
                     {t.contact.nousAppeler}
@@ -198,7 +199,7 @@ export default function Contact1 () {
                     {t.contact.reserverTable}
                   </Link>
                 </div>
-                {/*Maps*/};
+                {/*Maps*/}
                 <div className='w-full max-w-5xl'>
                   <div className='rounded-2xl w-full overflow-hidden shadow-lg h-[420px]'>
                     <iframe
@@ -208,21 +209,21 @@ export default function Contact1 () {
                       style={{ border: 0 }}
                       loading='lazy'
                       src={`https://www.google.com/maps?q=${encodeURIComponent(
-                        adresse
+                        lieuCarte
                       )}&output=embed`}
                     />
                   </div>
 
                   <a
                     href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                      adresse
+                      lieuCarte
                     )}`}
                     target='_blank'
                     rel='noopener noreferrer'
                     className='mt-4 flex items-center justify-center gap-2 bg-[#C4A060] text-ivory px-6 py-3 rounded-full font-medium  text-white text-lg transition group'
                   >
                     <Navigation size={16} />
-                    Get directions
+                    {t.contact.itineraire}
                     <ExternalLink
                       size={14}
                       className='opacity-60 group-hover:opacity-100 transition'
@@ -245,7 +246,7 @@ export default function Contact1 () {
             <div className='p-4 py-6 rounded-lg md:p-8'>
               {success && (
                 <div className='mb-4 p-4 bg-green-100 text-green-700 rounded-lg'>
-                  Message envoyé avec succès !
+                  {t.validation.contactSuccess}
                 </div>
               )}
               {error && (
@@ -286,14 +287,14 @@ export default function Contact1 () {
                 </div>
                 <div className='mt-4'>
                   <label className='block mb-2 text-sm text-[#C4A060] font-bold'>
-                    Téléphone (optionnel)
+                    {t.contact.telephoneOptionnel}
                   </label>
                   <input
                     type='tel'
                     name='telephone'
                     value={formData.telephone}
                     onChange={handleChange}
-                    placeholder='+33 1 23 45 67 89'
+                    placeholder='+237 600 00 00 00'
                     className='block w-full px-5 py-2.5 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring focus:ring-opacity-40'
                   />
                 </div>
@@ -306,7 +307,7 @@ export default function Contact1 () {
                     name='sujet'
                     value={formData.sujet}
                     onChange={handleChange}
-                    placeholder='Votre sujet'
+                    placeholder={t.contact.sujetPlaceholder}
                     required
                     className='block w-full px-5 py-2.5 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring focus:ring-opacity-40'
                   />
@@ -329,7 +330,7 @@ export default function Contact1 () {
                   disabled={loading}
                   className='w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-gray-800 rounded-lg focus:outline-none focus:ring focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed'
                 >
-                  {loading ? 'Envoi en cours...' : t.contact.envoyer}
+                  {loading ? t.validation.messageChargement : t.contact.envoyer}
                 </button>
               </form>
             </div>

@@ -125,8 +125,8 @@ export default function SEO () {
           SEO &amp; Visibilité
         </h1>
         <p className='mt-1 text-[13px] text-[#8A8471]'>
-          Optimisation pour les recherches locales — restaurant près de
-          Notre-Dame de Paris
+          Optimisation pour les recherches locales — restaurant à
+          Douala
         </p>
       </div>
 
@@ -236,7 +236,7 @@ export default function SEO () {
                   {d.metaTitre || 'Titre de la page'}
                 </div>
                 <div className='my-0.5 text-xs text-[#4C8B5F] truncate'>
-                  lesdeuxcolombes.fr/{active}
+                  resto.example/{active}
                 </div>
                 <div className='text-[13px] text-[#5C5847] line-clamp-2 sm:line-clamp-none'>
                   {d.metaDescription || 'Description de la page'}

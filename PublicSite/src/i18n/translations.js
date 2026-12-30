@@ -10,35 +10,35 @@ export const translations = {
       contact: "Contact",
       connexion: "Connexion",
       reserver: "Réserver",
-      restaurant: "Restaurant • Paris",
+      restaurant: "Restaurant • Douala",
       openMenu: "Ouvrir le menu",
     },
     // Page d'accueil / Hero
     home: {
-      badge: "Île de la Cité · Paris · Depuis 1958",
+      badge: "Restaurant français · Douala",
       heroTitle1: "Une cuisine française",
       heroTitle2: "authentique",
-      heroTitle3: "au cœur de Paris",
+      heroTitle3: "au cœur de Douala",
       heroDesc:
-        "À deux pas de Notre-Dame, savourez la tradition gastronomique française dans un cadre élégant et chaleureux.",
+        "À Douala, savourez la tradition gastronomique française dans un cadre élégant et chaleureux.",
       reserverTable: "Réserver une table",
       decouvrirCarte: "Découvrir la carte",
       notreHistoire: "NOTRE HISTOIRE",
-      histoireTitle: "Une adresse mythique au cœur de l'Île de la Cité",
+      histoireTitle: "Une table française au cœur de Douala",
       histoireP1:
-        "Depuis 1958, Resto perpétue la tradition de la grande cuisine française dans l'un des quartiers les plus chargés d'histoire de Paris, à quelques pas de Notre-Dame de Paris.",
+        "Resto fait vivre la tradition de la cuisine française à Douala, avec une carte de saison et un service attentionné.",
       histoireP2:
-        "Nichée dans une rue pavée de l'Île de la Cité, cette table réunit amoureux de gastronomie, voyageurs du monde entier et habitués fidèles depuis plus de soixante ans.",
+        "Notre table réunit amoureux de gastronomie, voyageurs de passage et habitués dans une ambiance conviviale.",
       decouvrirHistoire: "Découvrir notre histoire →",
       nosSpecialites: "Nos spécialités",
       decouvrirTouteCarte: "Découvrir toute la carte",
       experience: "L'EXPERIENCE",
-      experienceTitle: "Plus qu'un repas, un souvenir parisien",
-      exp1Title: "Île de la cité",
-      exp1Desc: "À 2 min à pied de Notre-Dame",
+      experienceTitle: "Plus qu'un repas, un souvenir de Douala",
+      exp1Title: "Douala",
+      exp1Desc: "Au cœur de la ville",
       exp2Title: "Cave d'exception",
       exp2Desc: "Sélection de vins français",
-      exp3Title: "Chef étoilé",
+      exp3Title: "Cuisine maison",
       exp3Desc: "Cuisine gastronomique française",
       exp4Title: "Ambiance intime",
       exp4Desc: "Salle chaleureuse et feutrée",
@@ -47,27 +47,24 @@ export const translations = {
       voirGalerie: "Voir toute la galerie",
       temoignages: "Témoignages",
       temoignagesTitle: "Ce que disent nos clients",
-      temoignagesSub: "4.8/5 · 847 avis Google & TripAdvisor",
       reservation: "Réservation",
       reservationTitle: "Votre table vous attend",
       reservationDesc:
-        "Réservez dès maintenant pour garantir votre place dans ce cadre exceptionnel au cœur de Paris.",
+        "Réservez dès maintenant pour garantir votre place dans ce cadre exceptionnel au cœur de Douala.",
       reserverMaintenant: "Réserver maintenant →",
       nousTrouver: "Nous trouver",
-      nousTrouverTitle: "À deux pas de Notre-Dame",
+      nousTrouverTitle: "Au cœur de Douala",
       adresse: "Adresse",
       telephone: "Téléphone",
       email: "Email",
       horaires: "Horaires",
-      ans: "Ans",
-      dHistoire: "d'histoire",
       horairesDetail: "Lun–Sam : 12h–14h30 et 19h–22h\nDimanche : fermé",
     },
     // Page Carte
     carte: {
       titre: "La carte",
       titrePage: "Notre Menu",
-      desc: "Une cuisine française traditionnelle de saison, élaborée chaque jour avec des produits d'exception — restaurant près de Notre-Dame de Paris.",
+      desc: "Une cuisine française traditionnelle de saison, élaborée chaque jour avec des produits d'exception — restaurant à Douala.",
       tous: "Tous",
       entrees: "Entrées",
       plats: "Plats",
@@ -80,11 +77,11 @@ export const translations = {
     // Page Histoire
     histoire: {
       titre: "Notre histoire",
-      titrePage: "65 ans de passion culinaire",
+      titrePage: "La passion de la cuisine",
       citation:
         "« Notre mission a toujours été la même : offrir à chaque convive une expérience gastronomique authentique, empreinte de chaleur et d'histoire. »",
-      p1: "Fondé en 1958 dans le cœur historique de Paris, Resto est bien plus qu'un restaurant. C'est une institution, un lieu de mémoire où la cuisine française est célébrée dans toute sa splendeur.",
-      p2: "Situé à deux pas de Notre-Dame, notre établissement conjugue depuis six décennies l'élégance d'un décor authentique avec l'excellence d'une cuisine qui honore les grands classiques de la gastronomie française.",
+      p1: "Installé au cœur de Douala, Resto est bien plus qu'un restaurant. C'est un lieu de partage où la cuisine française est célébrée dans toute sa splendeur.",
+      p2: "Notre établissement conjugue l'élégance d'un décor soigné avec l'excellence d'une cuisine qui honore les grands classiques de la gastronomie française.",
       chronologie: "Chronologie",
       grandesEtapes: "Les grandes étapes",
       philosophie: "Notre philosophie",
@@ -97,34 +94,19 @@ export const translations = {
       reserverTable: "Réserver une table",
       timeline: [
         {
-          year: "1958",
-          title: "La naissance d'une légende",
-          text: "Resto ouvre ses portes dans l'une des plus belles rues de l'Île de la Cité, à l'ombre des tours de Notre-Dame. Le restaurant s'installe dans une maison du XVIIe siècle.",
+          year: "1",
+          title: "L'idée",
+          text: "Imaginer un restaurant de cuisine française à Douala, avec une carte courte et des produits de saison.",
         },
         {
-          year: "1975",
-          title: "La transmission du savoir-faire",
-          text: "La famille fondatrice transmet les recettes et les secrets de la maison. La cuisine française traditionnelle reste au cœur de l'identité du restaurant, enrichie de nouvelles techniques.",
+          year: "2",
+          title: "L'ouverture",
+          text: "Resto ouvre ses portes à Douala, avec une salle chaleureuse et une équipe attentive.",
         },
         {
-          year: "1989",
-          title: "Reconnaissance nationale",
-          text: "Resto reçoit sa première distinction gastronomique. Le restaurant est reconnu comme l'une des meilleures tables de Paris par les guides gastronomiques.",
-        },
-        {
-          year: "2005",
-          title: "Rénovation et modernité",
-          text: "Rénovation complète de la salle dans le respect du cachet de la maison. Le cadre est modernisé tout en préservant l'âme et le charme authentique de l'établissement.",
-        },
-        {
-          year: "2018",
-          title: "Une nouvelle génération",
-          text: "Un jeune chef passionné prend les rênes de la cuisine. Sa vision : honorer la tradition tout en apportant une touche contemporaine aux grands classiques de la cuisine française.",
-        },
-        {
-          year: "Aujourd'hui",
-          title: "Toujours vivant, toujours parisien",
-          text: "Après 65 ans d'histoire, Resto continue de faire rayonner la gastronomie française auprès de milliers de convives venus du monde entier.",
+          year: "3",
+          title: "Aujourd'hui",
+          text: "Resto accueille ses convives à Douala, du déjeuner au dîner, et propose la réservation en ligne.",
         },
       ],
     },
@@ -132,69 +114,24 @@ export const translations = {
     galeriePage: {
       titre: "Galerie",
       titrePage: "L'univers de Resto",
-      desc: "Plats, ambiance, art de la table et instants parisiens.",
+      desc: "Plats, ambiance, art de la table et instants à Douala.",
       tous: "Tous",
       cuisine: "Cuisine",
       salle: "Salle",
       cave: "Cave",
-      paris: "Paris",
     },
     // Page FAQ
     faqPage: {
       titre: "FAQ",
       titrePage: "Questions fréquentes",
-      desc: "Tout ce que vous devez savoir sur notre restaurant proche de Notre-Dame de Paris — réservation, menu, localisation et accès.",
+      desc: "Tout ce que vous devez savoir sur notre restaurant à Douala — réservation, menu, localisation et accès.",
       intro:
-        "Restaurant français traditionnel sur l'Île de la Cité, Resto est la table de référence pour dîner près de Notre-Dame de Paris. Retrouvez toutes nos réponses ci-dessous.",
+        "Resto est un restaurant français traditionnel à Douala. Retrouvez toutes nos réponses ci-dessous.",
       pasTrouve: "Vous n'avez pas trouvé votre réponse ?",
       pasTrouveDesc:
-        "Notre équipe est disponible pour vous accueillir et répondre à toutes vos questions sur notre restaurant près de Notre-Dame.",
+        "Notre équipe est disponible pour vous accueillir et répondre à toutes vos questions sur notre restaurant à Douala.",
       nousContacter: "Nous contacter",
       reserverTable: "Réserver une table",
-      faqs: [
-        {
-          question: "Où manger près de Notre-Dame de Paris ?",
-          answer:
-            "Resto est situé à seulement 2 minutes à pied de Notre-Dame de Paris. Nous proposons une cuisine française raffinée dans un cadre chaleureux et élégant.",
-        },
-        {
-          question:
-            "Le restaurant est-il situé près de la cathédrale Notre-Dame ?",
-          answer:
-            "Oui, Resto est l'un des restaurants les plus proches de Notre-Dame de Paris. Situés sur l'Île de la Cité dans le 4e arrondissement, nous sommes à moins de 200 mètres de la cathédrale. C'est l'adresse idéale pour déjeuner ou dîner près de Notre-Dame après une visite du monument.",
-        },
-        {
-          question: "Peut-on réserver en ligne ?",
-          answer:
-            "Oui, vous pouvez réserver directement depuis notre site via notre formulaire de réservation en ligne. Vous pouvez également nous appeler au +33 (0)1 46 33 37 08 ou nous écrire à contact@lesdeuxcolombes.fr. Nous vous recommandons de réserver à l'avance, notamment le week-end et pendant la haute saison touristique près de Notre-Dame.",
-        },
-        {
-          question: "Quels sont les horaires d'ouverture ?",
-          answer:
-            "Resto est ouvert du lundi au samedi. Service du déjeuner de 12h00 à 14h30. Service du dîner de 19h00 à 22h00 (dernière réservation à 21h30). Le restaurant est fermé le dimanche et les jours fériés. Des horaires exceptionnels peuvent s'appliquer pendant les fêtes de fin d'année.",
-        },
-        {
-          question: "Le restaurant propose-t-il des options végétariennes ?",
-          answer:
-            "Oui, notre carte propose plusieurs plats végétariens élaborés avec des produits de saison. Notre chef adapte également certains plats sur demande. Pour les régimes spécifiques (végan, sans gluten, sans lactose), nous vous recommandons de nous prévenir lors de votre réservation pour que notre équipe puisse préparer des alternatives adaptées.",
-        },
-        {
-          question:
-            "Les allergies alimentaires peuvent-elles être prises en compte ?",
-          answer:
-            "La sécurité et le confort de nos convives sont notre priorité. Signalez toute allergie ou intolérance alimentaire lors de votre réservation ou à votre arrivée. Notre brigade cuisine en respectant des protocoles stricts et fera tout son possible pour adapter votre menu. Nous sommes particulièrement vigilants concernant les allergènes majeurs.",
-        },
-        {
-          question: "Le restaurant accepte-t-il les groupes ?",
-          answer:
-            "Oui, Resto accueille les groupes jusqu'à 30 personnes. Pour les groupes de plus de 8 personnes, contactez-nous directement par téléphone ou par email afin que nous puissions définir ensemble les conditions d'accueil, les menus de groupe et les modalités de réservation. Des espaces semi-privatisés sont disponibles.",
-        },
-        {
-          question: "Quels sont les moyens de paiement acceptés ?",
-          answer:
-            "Nous acceptons les espèces, les cartes bancaires (Visa, Mastercard, American Express) et les chèques-restaurant (Ticket Restaurant, Edenred, Swile). Le paiement sans contact est disponible. Aucun frais supplémentaire n'est appliqué selon le moyen de paiement choisi.",
-        },
-      ],
     },
     // Page Contact
     contact: {
@@ -208,6 +145,9 @@ export const translations = {
       horaires: "Horaires",
       telephone: "Téléphone",
       nousAppeler: "Nous appeler",
+      itineraire: "Itinéraire",
+      telephoneOptionnel: "TÉLÉPHONE (OPTIONNEL)",
+      sujetPlaceholder: "Votre sujet",
       reserverTable: "Réserver une table",
       formulaire: "FORMULAIRE",
       formulaireTitle: "Envoyez-nous un message",
@@ -216,7 +156,7 @@ export const translations = {
       sujet: "SUJET",
       message: "MESSAGE",
       envoyer: "Envoyer le message",
-      adresseDetail: "2, rue de la Colombe 75004 Paris — Île de la Cité",
+      adresseDetail: "123, rue de l'Exemple, Douala, Cameroun",
       horairesDetail:
         "Lundi – Samedi\nDéjeuner : 12h00 – 14h30\nDîner : 19h00 – 22h00\nDimanche : fermé",
       messagePlaceholder: "Message",
@@ -272,7 +212,7 @@ export const translations = {
       continuer: "Continuer →",
       infoPratiques: "Informations pratiques",
       infoPratiquesDesc:
-        "Pour les groupes de plus de 8 personnes, veuillez nous contacter directement au +33 (0)1 46 33 37 08. Toute annulation doit être effectuée au moins 24h à l'avance.",
+        "Pour les groupes de plus de 8 personnes, veuillez nous contacter directement au +237 600 00 00 00. Toute annulation doit être effectuée au moins 24h à l'avance.",
       nomComplet: "Nom complet *",
       adresseEmail: "Adresse e-mail *",
       demandeParticuliere: "Demande particulière (optionnel)",
@@ -288,7 +228,7 @@ export const translations = {
     // Footer
     footer: {
       descendant:
-        "Une cuisine française authentique au cœur de Paris, à deux pas de Notre-Dame, depuis 1958.",
+        "Une cuisine française authentique au cœur de Douala.",
       navigation: "Navigation",
       notreHistoire: "Notre histoire",
       laCarte: "La carte",
@@ -297,6 +237,7 @@ export const translations = {
       contact: "Contact",
       information: "Information",
       droits: "Tous droits réservés.",
+      demo: "Site de démonstration : le restaurant, les coordonnées, les plats et les prix sont des exemples.",
       horairesDetail: "Lun–Sam : 12h–14h30 / 19h–22h · Dimanche : fermé",
     },
     // Témoignages
@@ -304,43 +245,6 @@ export const translations = {
       prev: "Témoignage précédent",
       next: "Témoignage suivant",
       goTo: "Aller au témoignage",
-      items: [
-        {
-          quote:
-            "Absolutely magical. The duck confit was perfection and the location near Notre-Dame de Paris made the evening truly unforgettable.",
-          name: "James H.",
-          source: "Google",
-          date: "Mai 2025",
-        },
-        {
-          quote:
-            "Nous sommes venus pour notre anniversaire de mariage. Le meilleur restaurant proche de Notre-Dame, sans hésitation. Merci !",
-          name: "Sophie L.",
-          source: "Google",
-          date: "Avril 2025",
-        },
-        {
-          quote:
-            "Table romantique près de la cathédrale Notre-Dame. Une cuisine française traditionnelle irréprochable, un service attentionné.",
-          name: "Pierre & Anne D.",
-          source: "TripAdvisor",
-          date: "Mars 2025",
-        },
-        {
-          quote:
-            "Service impeccable, cadre magnifique. On reviendra sans hésiter pour une prochaine occasion spéciale.",
-          name: "Claire M.",
-          source: "Google",
-          date: "Février 2025",
-        },
-        {
-          quote:
-            "Une adresse incontournable dans le quartier. Le menu dégustation vaut vraiment le détour.",
-          name: "Marc T.",
-          source: "TripAdvisor",
-          date: "Janvier 2025",
-        },
-      ],
     },
     // Messages de validation
     validation: {
@@ -371,6 +275,9 @@ export const translations = {
       connexionSuccess: "Connexion réussie !",
       reservationSuccess: "Votre réservation a bien été enregistrée.",
       contactSuccess: "Votre message a bien été envoyé.",
+      contactErreur: "Erreur lors de l'envoi du message. Veuillez réessayer.",
+      erreurReservation: "Erreur lors de la réservation. Veuillez réessayer.",
+      carteIndisponible: "La carte est momentanément indisponible.",
       messageChargement: "Chargement...",
     },
     // Page Compte Client
@@ -416,35 +323,35 @@ export const translations = {
       contact: "Contact",
       connexion: "Login",
       reserver: "Book",
-      restaurant: "Restaurant • Paris",
+      restaurant: "Restaurant • Douala",
       openMenu: "Open menu",
     },
     // Home / Hero
     home: {
-      badge: "Île de la Cité · Paris · Since 1958",
+      badge: "French restaurant · Douala",
       heroTitle1: "Authentic French",
       heroTitle2: "cuisine",
-      heroTitle3: "in the heart of Paris",
+      heroTitle3: "in the heart of Douala",
       heroDesc:
-        "A stone's throw from Notre-Dame, savour the French gastronomic tradition in an elegant and warm setting.",
+        "In Douala, savour the French gastronomic tradition in an elegant and warm setting.",
       reserverTable: "Book a table",
       decouvrirCarte: "Discover the menu",
       notreHistoire: "OUR STORY",
-      histoireTitle: "A legendary address in the heart of the Île de la Cité",
+      histoireTitle: "A French table in the heart of Douala",
       histoireP1:
-        "Since 1958, Resto has perpetuated the tradition of great French cuisine in one of the most historic districts of Paris, just steps away from Notre-Dame de Paris.",
+        "Resto brings the tradition of French cuisine to Douala, with a seasonal menu and attentive service.",
       histoireP2:
-        "Nestled in a cobbled street of the Île de la Cité, this table brings together gastronomy lovers, travellers from around the world and loyal regulars for over sixty years.",
+        "Our table brings together gastronomy lovers, passing travellers and regulars in a friendly atmosphere.",
       decouvrirHistoire: "Discover our story →",
       nosSpecialites: "Our specialities",
       decouvrirTouteCarte: "Discover the full menu",
       experience: "THE EXPERIENCE",
-      experienceTitle: "More than a meal, a Parisian memory",
-      exp1Title: "Île de la Cité",
-      exp1Desc: "2 min walk from Notre-Dame",
+      experienceTitle: "More than a meal, a memory of Douala",
+      exp1Title: "Douala",
+      exp1Desc: "In the heart of the city",
       exp2Title: "Exceptional cellar",
       exp2Desc: "Selection of French wines",
-      exp3Title: "Star chef",
+      exp3Title: "Homemade cooking",
       exp3Desc: "French gastronomic cuisine",
       exp4Title: "Intimate atmosphere",
       exp4Desc: "Warm and cosy dining room",
@@ -453,27 +360,24 @@ export const translations = {
       voirGalerie: "View full gallery",
       temoignages: "Testimonials",
       temoignagesTitle: "What our clients say",
-      temoignagesSub: "4.8/5 · 847 Google & TripAdvisor reviews",
       reservation: "Reservation",
       reservationTitle: "Your table awaits",
       reservationDesc:
-        "Book now to guarantee your place in this exceptional setting in the heart of Paris.",
+        "Book now to guarantee your place in this exceptional setting in the heart of Douala.",
       reserverMaintenant: "Book now →",
       nousTrouver: "Find us",
-      nousTrouverTitle: "A stone's throw from Notre-Dame",
+      nousTrouverTitle: "In the heart of Douala",
       adresse: "Address",
       telephone: "Phone",
       email: "Email",
       horaires: "Opening hours",
-      ans: "Years",
-      dHistoire: "of history",
       horairesDetail: "Mon–Sat: 12pm–2:30pm and 7pm–10pm\nSunday: closed",
     },
     // Menu page
     carte: {
       titre: "The Menu",
       titrePage: "Our Menu",
-      desc: "Traditional seasonal French cuisine, prepared daily with exceptional products — restaurant near Notre-Dame de Paris.",
+      desc: "Traditional seasonal French cuisine, prepared daily with exceptional products — restaurant in Douala.",
       tous: "All",
       entrees: "Starters",
       plats: "Main courses",
@@ -486,11 +390,11 @@ export const translations = {
     // History page
     histoire: {
       titre: "Our Story",
-      titrePage: "65 years of culinary passion",
+      titrePage: "A passion for cooking",
       citation:
         '"Our mission has always been the same: to offer every guest an authentic gastronomic experience, imbued with warmth and history."',
-      p1: "Founded in 1958 in the historic heart of Paris, Resto is much more than a restaurant. It is an institution, a place of memory where French cuisine is celebrated in all its splendour.",
-      p2: "Located a stone's throw from Notre-Dame, our establishment has combined the elegance of an authentic setting with the excellence of a cuisine that honours the great classics of French gastronomy for over six decades.",
+      p1: "Set in the heart of Douala, Resto is much more than a restaurant. It is a place for sharing where French cuisine is celebrated in all its splendour.",
+      p2: "Our establishment combines the elegance of a refined setting with the excellence of a cuisine that honours the great classics of French gastronomy.",
       chronologie: "Timeline",
       grandesEtapes: "Key milestones",
       philosophie: "Our philosophy",
@@ -502,34 +406,19 @@ export const translations = {
       reserverTable: "Book a table",
       timeline: [
         {
-          year: "1958",
-          title: "The birth of a legend",
-          text: "Resto opens its doors on one of the most beautiful streets of the Île de la Cité, in the shadow of Notre-Dame's towers. The restaurant is established in a 17th-century townhouse.",
+          year: "1",
+          title: "The idea",
+          text: "To imagine a French restaurant in Douala, with a short menu and seasonal products.",
         },
         {
-          year: "1975",
-          title: "Passing on the know-how",
-          text: "The founding family passes down the recipes and secrets of the house. Traditional French cuisine remains at the heart of the restaurant's identity, enriched with new techniques.",
+          year: "2",
+          title: "The opening",
+          text: "Resto opens its doors in Douala, with a warm dining room and an attentive team.",
         },
         {
-          year: "1989",
-          title: "National recognition",
-          text: "Resto receives its first gastronomic distinction. The restaurant is recognised as one of the finest tables in Paris by gastronomic guides.",
-        },
-        {
-          year: "2005",
-          title: "Renovation and modernity",
-          text: "Complete renovation of the dining room while respecting the character of the house. The setting is modernised while preserving the soul and authentic charm of the establishment.",
-        },
-        {
-          year: "2018",
-          title: "A new generation",
-          text: "A passionate young chef takes the helm of the kitchen. His vision: to honour tradition while bringing a contemporary touch to the great classics of French cuisine.",
-        },
-        {
-          year: "Today",
-          title: "Always alive, always Parisian",
-          text: "After 65 years of history, Resto continues to showcase French gastronomy to thousands of diners from around the world.",
+          year: "3",
+          title: "Today",
+          text: "Resto welcomes its guests in Douala, from lunch to dinner, and offers online booking.",
         },
       ],
     },
@@ -537,67 +426,24 @@ export const translations = {
     galeriePage: {
       titre: "Gallery",
       titrePage: "The world of Resto",
-      desc: "Dishes, atmosphere, table setting and Parisian moments.",
+      desc: "Dishes, atmosphere, table setting and moments in Douala.",
       tous: "All",
       cuisine: "Cuisine",
       salle: "Dining room",
       cave: "Cellar",
-      paris: "Paris",
     },
     // FAQ page
     faqPage: {
       titre: "FAQ",
       titrePage: "Frequently asked questions",
-      desc: "Everything you need to know about our restaurant near Notre-Dame de Paris — booking, menu, location and access.",
+      desc: "Everything you need to know about our restaurant in Douala — booking, menu, location and access.",
       intro:
-        "A traditional French restaurant on the Île de la Cité, Resto is the reference table for dining near Notre-Dame de Paris. Find all our answers below.",
+        "Resto is a traditional French restaurant in Douala. Find all our answers below.",
       pasTrouve: "Haven't found your answer?",
       pasTrouveDesc:
-        "Our team is available to welcome you and answer all your questions about our restaurant near Notre-Dame.",
+        "Our team is available to welcome you and answer all your questions about our restaurant in Douala.",
       nousContacter: "Contact us",
       reserverTable: "Book a table",
-      faqs: [
-        {
-          question: "Where to eat near Notre-Dame de Paris?",
-          answer:
-            "Resto is located just 2 minutes' walk from Notre-Dame de Paris. We offer refined French cuisine in a warm and elegant setting.",
-        },
-        {
-          question: "Is the restaurant located near Notre-Dame Cathedral?",
-          answer:
-            "Yes, Resto is one of the closest restaurants to Notre-Dame de Paris. Located on the Île de la Cité in the 4th arrondissement, we are less than 200 metres from the cathedral. It is the ideal address for lunch or dinner near Notre-Dame after visiting the monument.",
-        },
-        {
-          question: "Can I book online?",
-          answer:
-            "Yes, you can book directly from our website via our online reservation form. You can also call us on +33 (0)1 46 33 37 08 or email us at contact@lesdeuxcolombes.fr. We recommend booking in advance, especially at weekends and during the high tourist season near Notre-Dame.",
-        },
-        {
-          question: "What are the opening hours?",
-          answer:
-            "Resto is open Monday to Saturday. Lunch service from 12:00 to 14:30. Dinner service from 19:00 to 22:00 (last reservation at 21:30). The restaurant is closed on Sundays and public holidays. Exceptional hours may apply during the end-of-year holidays.",
-        },
-        {
-          question: "Does the restaurant offer vegetarian options?",
-          answer:
-            "Yes, our menu offers several vegetarian dishes prepared with seasonal products. Our chef also adapts certain dishes on request. For specific diets (vegan, gluten-free, lactose-free), we recommend letting us know when booking so our team can prepare suitable alternatives.",
-        },
-        {
-          question: "Can food allergies be accommodated?",
-          answer:
-            "The safety and comfort of our guests is our priority. Please report any allergy or food intolerance when booking or upon arrival. Our kitchen brigade follows strict protocols and will do everything possible to adapt your menu. We are particularly vigilant regarding major allergens.",
-        },
-        {
-          question: "Does the restaurant accept groups?",
-          answer:
-            "Yes, Resto welcomes groups of up to 30 people. For groups of more than 8, please contact us directly by phone or email so we can agree on reception conditions, group menus and booking arrangements. Semi-private spaces are available.",
-        },
-        {
-          question: "What payment methods are accepted?",
-          answer:
-            "We accept cash, bank cards (Visa, Mastercard, American Express) and meal vouchers (Ticket Restaurant, Edenred, Swile). Contactless payment is available. No additional fees are applied depending on the payment method chosen.",
-        },
-      ],
     },
     // Contact page
     contact: {
@@ -611,6 +457,9 @@ export const translations = {
       horaires: "Opening hours",
       telephone: "Phone",
       nousAppeler: "Call us",
+      itineraire: "Get directions",
+      telephoneOptionnel: "PHONE (OPTIONAL)",
+      sujetPlaceholder: "Your subject",
       reserverTable: "Book a table",
       formulaire: "FORM",
       formulaireTitle: "Send us a message",
@@ -619,7 +468,7 @@ export const translations = {
       sujet: "SUBJECT",
       message: "MESSAGE",
       envoyer: "Send message",
-      adresseDetail: "2, rue de la Colombe 75004 Paris — Île de la Cité",
+      adresseDetail: "123, rue de l'Exemple, Douala, Cameroun",
       horairesDetail:
         "Monday – Saturday\nLunch: 12:00 – 14:30\nDinner: 19:00 – 22:00\nSunday: closed",
       messagePlaceholder: "Message",
@@ -675,7 +524,7 @@ export const translations = {
       continuer: "Continue →",
       infoPratiques: "Practical information",
       infoPratiquesDesc:
-        "For groups of more than 8 people, please contact us directly at +33 (0)1 46 33 37 08. Any cancellation must be made at least 24h in advance.",
+        "For groups of more than 8 people, please contact us directly at +237 600 00 00 00. Any cancellation must be made at least 24h in advance.",
       nomComplet: "Full name *",
       adresseEmail: "Email address *",
       demandeParticuliere: "Special request (optional)",
@@ -691,7 +540,7 @@ export const translations = {
     // Footer
     footer: {
       descendant:
-        "Authentic French cuisine in the heart of Paris, a stone's throw from Notre-Dame, since 1958.",
+        "Authentic French cuisine in the heart of Douala.",
       navigation: "Navigation",
       notreHistoire: "Our Story",
       laCarte: "The Menu",
@@ -700,6 +549,7 @@ export const translations = {
       contact: "Contact",
       information: "Information",
       droits: "All rights reserved.",
+      demo: "Demonstration site: the restaurant, contact details, dishes and prices are examples.",
       horairesDetail: "Mon–Sat: 12pm–2:30pm / 7pm–10pm · Sunday: closed",
     },
     // Testimonials
@@ -707,43 +557,6 @@ export const translations = {
       prev: "Previous review",
       next: "Next review",
       goTo: "Go to review",
-      items: [
-        {
-          quote:
-            "Absolutely magical. The duck confit was perfection and the location near Notre-Dame de Paris made the evening truly unforgettable.",
-          name: "James H.",
-          source: "Google",
-          date: "May 2025",
-        },
-        {
-          quote:
-            "We came for our wedding anniversary. The best restaurant near Notre-Dame, without hesitation. Thank you!",
-          name: "Sophie L.",
-          source: "Google",
-          date: "April 2025",
-        },
-        {
-          quote:
-            "Romantic table near Notre-Dame Cathedral. Impeccable traditional French cuisine, attentive service.",
-          name: "Pierre & Anne D.",
-          source: "TripAdvisor",
-          date: "March 2025",
-        },
-        {
-          quote:
-            "Impeccable service, magnificent setting. We will return without hesitation for the next special occasion.",
-          name: "Claire M.",
-          source: "Google",
-          date: "February 2025",
-        },
-        {
-          quote:
-            "An unmissable address in the neighbourhood. The tasting menu is well worth the detour.",
-          name: "Marc T.",
-          source: "TripAdvisor",
-          date: "January 2025",
-        },
-      ],
     },
     // Validation messages
     validation: {
@@ -774,6 +587,9 @@ export const translations = {
       connexionSuccess: "Login successful!",
       reservationSuccess: "Your reservation has been recorded.",
       contactSuccess: "Your message has been sent.",
+      contactErreur: "The message could not be sent. Please try again.",
+      erreurReservation: "The booking could not be made. Please try again.",
+      carteIndisponible: "The menu is temporarily unavailable.",
       messageChargement: "Loading...",
     },
     // Client account page

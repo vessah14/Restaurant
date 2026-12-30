@@ -50,7 +50,7 @@ jobs:
       - name: Build
         env:
           VITE_API_URL: https://restaurant-sxxt.onrender.com
-          VITE_SITE_URL: https://lesdeuxcolombes.fr
+          VITE_SITE_URL: https://public-site-orcin-delta.vercel.app
           VITE_BASE_PATH: /
         run: npm run build
 

@@ -29,7 +29,7 @@ namespace Backend.Services
                 $"Bonjour {nomDestinataire},\n\n" +
                 $"Voici la réponse de notre équipe à votre message concernant « {sujet} » :\n\n" +
                 reponse + "\n\n" +
-                "Cordialement,\nLes Deux Colombes");
+                "Cordialement,\nResto");
         }
 
         private Task EnvoyerAsync(string emailDestinataire, string sujet, string contenu)

@@ -17,7 +17,7 @@ function App () {
       <div className='flex items-center justify-center min-h-screen bg-gradient-to-br from-amber-50 to-orange-100'>
         <div className='text-center'>
           <h1 className='font-serif text-2xl font-bold text-[#0B1F3A] mb-4'>
-            Les Deux Colombes
+            Resto
           </h1>
           <p className='text-[#8A8471]'>Chargement...</p>
         </div>

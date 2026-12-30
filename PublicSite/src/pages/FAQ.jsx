@@ -12,7 +12,7 @@ export default function FAQ () {
         title='Questions Fréquentes — Resto | Réponses et Informations'
         description='Consultez nos questions fréquentes : horaires, tarifs, réservations, accès pour handicapés, allergies alimentaires, événements privés. Toutes les informations sur Resto.'
         url='/FAQ'
-        keywords='FAQ, questions fréquentes, horaires, réservation, tarifs, allergie, restaurant Paris'
+        keywords='FAQ, questions fréquentes, horaires, réservation, tarifs, allergie, restaurant Douala'
       />
       <div className='bg-[#F5F1EA]'>
         <Navbarre2 />

@@ -16,10 +16,10 @@ import { notificationsApi, reservationsApi, avisApi } from '../api'
 import { useAuthAdmin } from '../context/AuthAdminContext'
 
 export default function Container ({
-  brandName = 'Les Deux Colombes',
+  brandName = 'Resto',
   notificationCount = 0,
   userName = 'Administrateur',
-  userEmail = 'admin@lesdeuxcolombes.fr',
+  userEmail = 'admin@resto.example',
   userInitials = 'AD'
 }) {
   const { utilisateur } = useAuthAdmin()

@@ -11,9 +11,9 @@ export default function Galerie () {
     <>
       <Seo
         title='Galerie Photos — Resto | Découvrez notre Restaurant'
-        description="Parcourez notre galerie de photos du restaurant, de nos plats savoureux et de l'ambiance chaleureuse. Bienvenue à Paris."
+        description="Parcourez notre galerie de photos du restaurant, de nos plats savoureux et de l'ambiance chaleureuse. Bienvenue à Douala."
         url='/Galerie'
-        keywords='galerie restaurant, photos intérieur, plats, ambiance, Paris, décor'
+        keywords='galerie restaurant, photos intérieur, plats, ambiance, Douala, décor'
       />
       <div className='bg-[#f5f1ea]'>
         <Navbarre2 />
@@ -61,8 +61,7 @@ function Filter () {
     tous: t.galeriePage.tous,
     cuisine: t.galeriePage.cuisine,
     salle: t.galeriePage.salle,
-    cave: t.galeriePage.cave,
-    paris: t.galeriePage.paris
+    cave: t.galeriePage.cave
   }
 
   useEffect(() => {

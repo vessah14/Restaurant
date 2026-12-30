@@ -28,7 +28,7 @@ function formatNotificationDate (dateStr) {
 
 export default function HideBar ({
   title = 'Tableau de bord',
-  brandName = 'Les Deux Colombes',
+  brandName = 'Resto',
   section = 'Administration',
   notificationCount = 0,
   userInitials = 'AD',

@@ -8,10 +8,10 @@ export default function Contact () {
   return (
     <>
       <Seo
-        title='Nous Contacter — Resto | Restaurant à Paris'
-        description='Contactez Resto pour toute demande. Adresse, téléphone, email, horaires et formulaire de contact. À deux pas de Notre-Dame de Paris.'
+        title='Nous Contacter — Resto | Restaurant à Douala'
+        description='Contactez Resto pour toute demande. Adresse, téléphone, email, horaires et formulaire de contact. Restaurant à Douala.'
         url='/Contact'
-        keywords='contact restaurant, téléphone, email, adresse, horaires, Resto, Paris'
+        keywords='contact restaurant, téléphone, email, adresse, horaires, Resto, Douala'
       />
       <div className='bg-[#f5f1ea]'>
         <Navbarre2 />

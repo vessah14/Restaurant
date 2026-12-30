@@ -16,15 +16,12 @@
 - ✅ og:type, og:site_name, og:locale
 - ✅ og:image avec dimensions (1200x630)
 - ✅ twitter:card (summary_large_image)
-- ✅ twitter:creator
 
 ### 3. **Structured Data (Schema.org)**
 
 - ✅ Restaurant schema (homepage)
 - ✅ Address, telephone, email
 - ✅ Opening hours
-- ✅ Price range (€€€)
-- ✅ Aggregate ratings
 - ✅ Image et description
 
 ### 4. **Sitemap & Robots.txt**
@@ -45,9 +42,9 @@
 
 #### Homepage (/)
 
-- **Title:** Les Deux Colombes — Restaurant français gastronomique à Paris 4ème
+- **Title:** Les Deux Colombes — Restaurant français gastronomique à Douala
 - **Description:** Découvrez Les Deux Colombes, restaurant français traditionnel...
-- **Schema:** Restaurant complet avec horaires et évaluations
+- **Schema:** Restaurant complet avec horaires
 
 #### Carte (/Carte)
 
@@ -57,7 +54,7 @@
 
 #### Histoire (/About)
 
-- **Title:** Notre Histoire — Les Deux Colombes | Restaurant Parisien
+- **Title:** Notre Histoire — Les Deux Colombes | Restaurant à Douala
 - **Description:** Découvrez l'histoire des Deux Colombes, restaurant français...
 
 #### Galerie (/Galerie)
@@ -72,12 +69,12 @@
 
 #### Réserver (/Reserver)
 
-- **Title:** Réserver une Table — Les Deux Colombes | Restaurant à Paris
+- **Title:** Réserver une Table — Les Deux Colombes | Restaurant à Douala
 - **Description:** Réservez votre table en ligne aux Deux Colombes...
 
 #### Contact (/Contact)
 
-- **Title:** Nous Contacter — Les Deux Colombes | Restaurant à Paris
+- **Title:** Nous Contacter — Les Deux Colombes | Restaurant à Douala
 - **Description:** Contactez Les Deux Colombes pour toute demande...
 
 ## 🎯 Recommandations SEO Supplémentaires
@@ -111,7 +108,7 @@
 - [ ] Soumettre le sitemap.xml
 - [ ] Vérifier la propriété du domaine
 - [ ] Analyser les Core Web Vitals
-- [ ] Vérifier l'indexation (site:lesdeuxcolombes.fr)
+- [ ] Vérifier l'indexation (site:public-site-orcin-delta.vercel.app)
 - [ ] Vérifier les erreurs de crawl
 - [ ] Analyser les clics et impressions
 
@@ -141,7 +138,7 @@
 VITE_SITE_URL=http://localhost:5174
 
 # .env.production
-VITE_SITE_URL=https://lesdeuxcolombes.fr
+VITE_SITE_URL=https://public-site-orcin-delta.vercel.app
 ```
 
 ## 🚀 Déploiement

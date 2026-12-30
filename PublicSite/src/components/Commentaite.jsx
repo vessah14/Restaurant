@@ -103,11 +103,21 @@ export default function Commentaire () {
   }
 
   return (
-    <div
-      className='bg-[#f5f1ea] py-16 px-6'
+    <section
+      className='mt-20 bg-[#f5f1ea] px-6 pb-16'
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
+      <div className='mb-16 flex flex-col items-center text-center'>
+        <span style={{ color: '#C4A060' }} className='text-lg'>
+          {t.home.temoignages}
+        </span>
+
+        <h1 className="font-['Playfair_Display'] text-3xl md:text-5xl font-medium">
+          {t.home.temoignagesTitle}
+        </h1>
+      </div>
+
       <div className='flex items-center justify-center gap-4 max-w-6xl mx-auto'>
         {total > 1 && renderCard(testimonials[prevIndex], 'side')}
         {renderCard(testimonials[index], 'active')}
@@ -144,6 +154,6 @@ export default function Commentaire () {
           <ChevronRight className='w-4 h-4' />
         </button>
       </div>
-    </div>
+    </section>
   )
 }

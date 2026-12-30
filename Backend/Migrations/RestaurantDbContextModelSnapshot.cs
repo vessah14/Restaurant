@@ -457,8 +457,8 @@ namespace Backend.Migrations
                         .HasColumnType("integer");
 
                     b.Property<decimal?>("Prix")
-                        .HasPrecision(6, 2)
-                        .HasColumnType("numeric(6,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
 
                     b.HasKey("Id");
 

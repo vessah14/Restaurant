@@ -23,7 +23,7 @@ Keywords et author globaux ✅ Referrer policy
 
 | Page         | Title                                                              | Description                                                      | URL         |
 | ------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------- | ----------- |
-| **Homepage** | Les Deux Colombes — Restaurant français gastronomique à Paris 4ème | Découvrez Les Deux Colombes, restaurant français traditionnel... | `/`         |
+| **Homepage** | Les Deux Colombes — Restaurant français gastronomique à Douala | Découvrez Les Deux Colombes, restaurant français traditionnel... | `/`         |
 | **Carte**    | Notre Carte — Cuisine Française Traditionnelle                     | Découvrez notre carte de cuisine française traditionnelle...     | `/Carte`    |
 | **Histoire** | Notre Histoire — Les Deux Colombes                                 | Découvrez l'histoire des Deux Colombes...                        | `/About`    |
 | **Galerie**  | Galerie Photos — Les Deux Colombes                                 | Parcourez notre galerie de photos...                             | `/Galerie`  |
@@ -36,7 +36,6 @@ Keywords et author globaux ✅ Referrer policy
 - ✅ **Homepage:** Restaurant schema complet
   - Adresse, téléphone, email
   - Horaires d'ouverture (lun-ven, sam-dim)
-  - Notes et avis (4.8/5, 127 avis)
   - Image et description
   - URL canonique
   - Acceptation des réservations
@@ -54,13 +53,13 @@ Keywords et author globaux ✅ Referrer policy
   - User-agent: *
   - Allow: /
   - Disallow: /Connexion, /Inscription
-  - Sitemap: https://lesdeuxcolombes.fr/sitemap.xml
+  - Sitemap: https://public-site-orcin-delta.vercel.app/sitemap.xml
 ```
 
 ### 6. **Fichiers de Configuration**
 
 - ✅ `.env.development` - URL localhost:5174
-- ✅ `.env.production` - URL production (lesdeuxcolombes.fr)
+- ✅ `.env.production` - URL production (public-site-orcin-delta.vercel.app)
 - ✅ `public/.htaccess` - Redirections et caching
 - ✅ `scripts/generate-sitemap.js` - Génération automatique
 
@@ -104,14 +103,12 @@ Keywords et author globaux ✅ Referrer policy
 - ✅ twitter:title
 - ✅ twitter:description
 - ✅ twitter:image
-- ✅ twitter:creator
 
 ### Structured Data
 
 - ✅ Restaurant Schema
 - ✅ Address Schema
 - ✅ OpeningHours Schema
-- ✅ AggregateRating Schema
 
 ---
 
@@ -130,8 +127,8 @@ Keywords et author globaux ✅ Referrer policy
 
    ```env
    # .env.production
-   VITE_SITE_URL=https://lesdeuxcolombes.fr
-   VITE_API_URL=https://api.lesdeuxcolombes.fr
+   VITE_SITE_URL=https://public-site-orcin-delta.vercel.app
+   VITE_API_URL=https://restaurant-sxxt.onrender.com
    ```
 
 3. **Vérifier avec Google Tools**
@@ -183,8 +180,8 @@ VITE_SITE_URL=http://localhost:5174
 VITE_API_URL=http://localhost:5150
 
 # .env.production
-VITE_SITE_URL=https://lesdeuxcolombes.fr
-VITE_API_URL=https://api.lesdeuxcolombes.fr
+VITE_SITE_URL=https://public-site-orcin-delta.vercel.app
+VITE_API_URL=https://restaurant-sxxt.onrender.com
 ```
 
 ---
@@ -195,20 +192,20 @@ VITE_API_URL=https://api.lesdeuxcolombes.fr
 
 ```bash
 npm run build  # Génère automatiquement sitemap.xml
-curl https://lesdeuxcolombes.fr/sitemap.xml
+curl https://public-site-orcin-delta.vercel.app/sitemap.xml
 ```
 
 ### 2. Vérifier les Meta Tags
 
 ```bash
 # Voir le HTML généré
-curl https://lesdeuxcolombes.fr | grep -E "<meta|<title|<link rel="
+curl https://public-site-orcin-delta.vercel.app | grep -E "<meta|<title|<link rel="
 ```
 
 ### 3. Tester avec Google Rich Results
 
 - URL: https://search.google.com/test/rich-results
-- Coller: https://lesdeuxcolombes.fr
+- Coller: https://public-site-orcin-delta.vercel.app
 
 ### 4. Vérifier le Mobile-Friendly
 

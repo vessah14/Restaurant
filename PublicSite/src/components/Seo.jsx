@@ -10,7 +10,7 @@ function Seo ({
   author = 'Resto',
   imageAlt = 'Resto Restaurant'
 }) {
-  const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://lesdeuxcolombes.fr'
+  const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://public-site-orcin-delta.vercel.app'
   const fullUrl = `${SITE_URL}${url}`
 
   return (
@@ -50,7 +50,6 @@ function Seo ({
       <meta name='twitter:title' content={title} />
       <meta name='twitter:description' content={description} />
       {image && <meta name='twitter:image' content={image} />}
-      <meta name='twitter:creator' content='@lesdeuxcolombes' />
 
       {/* Canonical Link */}
       <link rel='canonical' href={fullUrl} />

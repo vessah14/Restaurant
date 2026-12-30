@@ -8,10 +8,6 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   
-  # Rediriger www vers non-www
-  RewriteCond %{HTTP_HOST} ^www\.lesdeuxcolombes\.fr [NC]
-  RewriteRule ^(.*)$ https://lesdeuxcolombes.fr/$1 [L,R=301]
-  
   # Supprimer les barres obliques de fin (except les répertoires)
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [L,R=301]

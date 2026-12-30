@@ -114,18 +114,14 @@ export default function Forms3 ({ reservation, setReservation, setStep }) {
         {success ? (
           <div className='text-center py-8'>
             <div className='mb-6 text-5xl'>✓</div>
-            <h3 className='text-2xl font-semibold text-gray-900 mb-2'>
+            <h3 className='text-2xl font-semibold text-gray-900 mb-6'>
               {t.validation.reservationSuccess}
             </h3>
-            <p className='text-gray-500 mb-6'>
-              Nous avons bien reçu votre réservation. Un email de confirmation a
-              été envoyé à {reservation.email}
-            </p>
             <button
               onClick={() => setStep(1)}
               className='bg-[#c9a55c] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#b8944d]'
             >
-              Nouvelle réservation
+              {t.compte.nouvelleReservation}
             </button>
           </div>
         ) : (
@@ -163,7 +159,7 @@ export default function Forms3 ({ reservation, setReservation, setStep }) {
                 disabled={loading}
                 className='flex-1 bg-gray-900 rounded-xl py-4 font-semibold text-white duration-300 hover:bg-black hover:shadow-xl disabled:opacity-50'
               >
-                {loading ? 'Traitement...' : t.reserver.confirmer}
+                {loading ? t.validation.messageChargement : t.reserver.confirmer}
               </button>
             </div>
           </>

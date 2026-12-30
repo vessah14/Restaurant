@@ -126,7 +126,7 @@ export default function Forms2 ({ reservation, setReservation, setStep }) {
             </label>
             <input
               type='tel'
-              placeholder='+33 6 00 00 00 00'
+              placeholder='+237 600 00 00 00'
               value={reservation.telephone}
               onChange={handleChange('telephone')}
               className='w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#c9a55c]'

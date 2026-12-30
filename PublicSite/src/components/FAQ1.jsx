@@ -44,7 +44,7 @@ export default function FAQ1 () {
 
         {loading && (
           <p className='mt-16 text-center text-gray-500'>
-            Chargement des questions...
+            {t.validation.messageChargement}
           </p>
         )}
         <div className='mt-16 space-y-6'>
@@ -58,7 +58,7 @@ export default function FAQ1 () {
                 className='flex justify-between items-center w-full p-4 text-left'
               >
                 <h2 className='text-sm font-semibold'>{faq.question}</h2>
-                <span className='flex items-center justify-center w-7 h-7 rounded-full bg-[#C4A060] text-white duration-300'>
+                <span className='flex shrink-0 items-center justify-center w-7 h-7 rounded-full bg-[#C4A060] text-white duration-300'>
                   {open === index ? <FaMinus /> : <FaPlus />}
                 </span>
               </button>

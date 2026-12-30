@@ -1,23 +1,20 @@
--- Création de l'administrateur par défaut
--- Nom: admin
--- Mot de passe: Admin123
--- Email: Admin28@gmail.com
--- Téléphone: 673054260
+-- Crée le premier administrateur sur PostgreSQL. Inutile si l'API démarre avec Database__ApplyMigrations=true.
+-- L'e-mail et le mot de passe viennent des variables d'environnement Admin__Email et Admin__MotDePasse.
+-- Ne modifie jamais un compte existant. Exécution : psql "<connexion>" -f create_default_admin.sql
 
--- Supprimer l'admin existant s'il y en a un (pour éviter les doublons)
-DELETE FROM Utilisateurs WHERE Role = 'admin';
+\set admin_email ''
+\set admin_mdp ''
+\getenv admin_email Admin__Email
+\getenv admin_mdp Admin__MotDePasse
 
--- Insérer l'admin par défaut
-INSERT INTO Utilisateurs (Nom, Prenom, Email, MotDePasseHash, Telephone, Role, Actif, DateCreation)
-VALUES (
-    'admin',
-    'Admin',
-    'Admin28@gmail.com',
-    '$2a$11$W0ly9VieYXL5mil1LG5yW.3AIBwmrj/aA1HQAd1EdtM/571j7tskK',
-    '673054260',
-    'admin',
-    true,
-    NOW()
-);
+SELECT trim(:'admin_email') <> '' AND trim(:'admin_mdp') <> '' AS admin_defini \gset
 
--- Note: Le hash BCrypt ci-dessus correspond au mot de passe "Admin123"
+\if :admin_defini
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+INSERT INTO "Utilisateurs" ("Nom", "Prenom", "Email", "MotDePasseHash", "Role", "Actif", "DateCreation")
+SELECT 'admin', 'Admin', trim(:'admin_email'), crypt(:'admin_mdp', gen_salt('bf', 11)), 'admin', true, NOW()
+WHERE NOT EXISTS (SELECT 1 FROM "Utilisateurs" WHERE "Role" = 'admin');
+\else
+\warn 'Aucun compte administrateur créé : définissez Admin__Email et Admin__MotDePasse.'
+\endif

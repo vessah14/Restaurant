@@ -168,18 +168,27 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrations"))
 
     if (!await db.Utilisateurs.AnyAsync(u => u.Role == "admin"))
     {
-        db.Utilisateurs.Add(new Backend.Models.Utilisateur
+        var adminEmail = app.Configuration["Admin:Email"];
+        var adminMotDePasse = app.Configuration["Admin:MotDePasse"];
+
+        if (string.IsNullOrWhiteSpace(adminEmail) || string.IsNullOrWhiteSpace(adminMotDePasse))
         {
-            Prenom = "Admin",
-            Nom = "admin",
-            Email = "Admin28@gmail.com",
-            MotDePasseHash = BCrypt.Net.BCrypt.HashPassword("Admin123", 11),
-            Telephone = "673054260",
-            Role = "admin",
-            Actif = true,
-            DateCreation = DateTime.UtcNow
-        });
-        await db.SaveChangesAsync();
+            app.Logger.LogWarning("Aucun compte administrateur créé : définissez Admin__Email et Admin__MotDePasse.");
+        }
+        else
+        {
+            db.Utilisateurs.Add(new Backend.Models.Utilisateur
+            {
+                Prenom = "Admin",
+                Nom = "admin",
+                Email = adminEmail.Trim(),
+                MotDePasseHash = BCrypt.Net.BCrypt.HashPassword(adminMotDePasse, 11),
+                Role = "admin",
+                Actif = true,
+                DateCreation = DateTime.UtcNow
+            });
+            await db.SaveChangesAsync();
+        }
     }
 
     var categoriesParDefaut = new[]

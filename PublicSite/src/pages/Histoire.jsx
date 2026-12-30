@@ -12,10 +12,10 @@ export default function Histoire () {
   return (
     <>
       <Seo
-        title='Notre Histoire — Resto | Restaurant Parisien'
-        description="Découvrez l'histoire de Resto, restaurant français emblématique de Paris. Une passion pour la gastronomie française et les traditions culinaires."
+        title='Notre Histoire — Resto | Restaurant à Douala'
+        description="Découvrez l'histoire de Resto, restaurant français à Douala. Une passion pour la gastronomie française et les traditions culinaires."
         url='/About'
-        keywords='histoire restaurant, tradition française, Paris, gastronomie, restaurant familial'
+        keywords='histoire restaurant, tradition française, Douala, gastronomie, restaurant familial'
       />
       <div className='bg-[#f5f1ea]'>
         <Navbarre2 />

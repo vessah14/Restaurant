@@ -241,7 +241,7 @@ export default function Menu () {
     id: plat.id,
     name: plat.nom,
     desc: plat.description || '',
-    price: plat.prix ? `${plat.prix}€` : '',
+    price: plat.prix ? `${plat.prix.toLocaleString('fr-FR')} FCFA` : '',
     badge: null,
     img:
       resolveMediaUrl(plat.imageUrl) ||
@@ -421,14 +421,14 @@ export default function Menu () {
 
               <div>
                 <label className='block text-xs font-bold tracking-[0.03em] text-[#C17A3E] mb-2'>
-                  PRIX (€)
+                  PRIX (FCFA)
                 </label>
                 <input
                   type='number'
                   name='prix'
                   value={formData.prix}
                   onChange={handleInputChange}
-                  step='0.01'
+                  step='1'
                   min='0'
                   required
                   className='w-full rounded-lg border border-[#E2DCCB] px-4 py-3 text-sm text-[#1A1D24] focus:outline-none focus:ring-2 focus:ring-[#D9A15C]'

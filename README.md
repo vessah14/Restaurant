@@ -26,6 +26,7 @@ Dans le service `Backend`, ajoutez ces variables Render :
 - `Cors__AllowedOrigins__1` avec l'URL publique de l'administration
 - `Cors__AllowedOrigins__2=https://vessah14.github.io` pour le deploiement GitHub Pages
 - `Database__ApplyMigrations=true`
+- `Admin__Email`, `Admin__MotDePasse` : premier compte administrateur, cree uniquement si la base n'en contient aucun. Sans ces variables, aucun compte n'est cree et un avertissement apparait dans les logs.
 - `ASPNETCORE_URLS=http://+:8080`
 
 Pour les deployments Vercel actuels, configurez aussi `Cors__AllowedOrigins__0=https://public-site-orcin-delta.vercel.app`, `Cors__AllowedOrigins__1=https://administration-psi.vercel.app` et `FrontendUrl=https://public-site-orcin-delta.vercel.app`. La variable `ConnectionStrings__DefaultConnection` doit contenir la chaine PostgreSQL de Supabase (Connect > Session pooler), au format `Host=aws-0-xxx.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.xxx;Password=...;SSL Mode=Require`. Apres toute modification, redeployez le service Render.

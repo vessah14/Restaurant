@@ -72,7 +72,7 @@ namespace Backend.Data
 
             modelBuilder.Entity<Plat>()
                 .Property(p => p.Prix)
-                .HasPrecision(6, 2);
+                .HasPrecision(10, 2);
 
             modelBuilder.Entity<GalerieTraduction>()
                 .HasOne(t => t.Galerie)

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Navbarre2 from '../components/Navbarre2'
 import Carte from '../components/Carte'
 import Footer from '../components/Footer'
@@ -20,9 +21,9 @@ export default function CartePricipal () {
     <>
       <Seo
         title='Notre Carte — Cuisine Française Traditionnelle | Resto'
-        description='Découvrez notre carte de cuisine française traditionnelle avec des plats authentiques, viandes, poissons et vins sélectionnés. À deux pas de Notre-Dame de Paris.'
+        description='Découvrez notre carte de cuisine française traditionnelle avec des plats authentiques, viandes, poissons et vins sélectionnés. Restaurant à Douala.'
         url='/Carte'
-        keywords='carte restaurant, cuisine française, plats français, vins, Paris, Notre-Dame, restaurant gastronomique'
+        keywords='carte restaurant, cuisine française, plats français, vins, Douala, restaurant gastronomique'
       />
       <div className='bg-[#f5f1ea]'>
         <Navbarre2 />
@@ -121,9 +122,9 @@ function Filter () {
               {categoryIcons[item.toLowerCase()] || '🍽️'}
             </span>
             <span>
-              {categories.find(categoryItem => categoryItem.code === item)
-                ?.nom ||
-                t.carte[item.toLowerCase()] ||
+              {t.carte[item.toLowerCase()] ||
+                categories.find(categoryItem => categoryItem.code === item)
+                  ?.nom ||
                 item}
             </span>
           </button>
@@ -132,11 +133,11 @@ function Filter () {
 
       {/* Affichage des produits */}
       {loading && (
-        <p className='mt-16 text-gray-500'>Chargement de la carte...</p>
+        <p className='mt-16 text-gray-500'>{t.validation.messageChargement}</p>
       )}
       {error && (
         <p className='mt-16 text-red-600'>
-          La carte est momentanément indisponible.
+          {t.validation.carteIndisponible}
         </p>
       )}
       {!loading && !error && (
@@ -158,15 +159,15 @@ function Filter () {
           {t.carte.allergenes}
         </span>
       </div>
-      <a
-        href=''
+      <Link
+        to='/Reserver'
         className='p-2 px-8 py-3 rounded-xl duration-300
                     hover:scale-102
                     hover:shadow-xl font-semibold'
         style={{ backgroundColor: '#C4A060' }}
       >
         {t.carte.reserverTable}
-      </a>
+      </Link>
     </section>
   )
 }

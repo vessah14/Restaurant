@@ -8,10 +8,10 @@ export default function Reserver () {
   return (
     <>
       <Seo
-        title='Réserver une Table — Resto | Restaurant à Paris'
-        description='Réservez votre table en ligne chez Resto. Restaurant français à Paris, à deux pas de Notre-Dame. Disponibilités en temps réel et confirmation immédiate.'
+        title='Réserver une Table — Resto | Restaurant à Douala'
+        description='Réservez votre table en ligne chez Resto. Restaurant français à Douala. Disponibilités en temps réel et confirmation immédiate.'
         url='/Reserver'
-        keywords='réserver table, réservation restaurant, Paris, Notre-Dame, Resto, booking'
+        keywords='réserver table, réservation restaurant, Douala, Resto, booking'
       />
       <div className='bg-[#f5f1ea]'>
         <Navbarre2 />
@@ -31,10 +31,10 @@ function HeaderTitle () {
         id='hero'
         className='min-h-20 bg-gray-800 overflow-hidden object-cover  text-white'
       >
-        <div className='flex flex-col justify-center items-center  h-70'>
+        <div className='flex flex-col justify-center items-center mt-10 h-70'>
           <span
             style={{ color: '#C4A060' }}
-            className='text-sm   font-light tracking-[0.3em  '
+            className='text-sm font-light tracking-[0.3em]'
           >
             {t.reserver.titre}
           </span>

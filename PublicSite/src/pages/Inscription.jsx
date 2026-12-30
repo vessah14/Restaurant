@@ -158,7 +158,7 @@ function Forms () {
               </label>
               <input
                 type='tel'
-                placeholder='+33 6 00 00 00 00'
+                placeholder='+237 600 00 00 00'
                 value={form.telephone}
                 onChange={handleChange('telephone')}
                 className={inputClass('telephone')}

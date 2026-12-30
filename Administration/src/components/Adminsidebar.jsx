@@ -32,10 +32,10 @@ const NAV_ITEMS = [
 ]
 
 export default function AdminSidebar ({
-  brandName = 'Les Deux Colombes',
+  brandName = 'Resto',
   brandTag = 'ADMINISTRATION',
   userName = 'Administrateur',
-  userEmail = 'admin@lesdeuxcolombes.fr',
+  userEmail = 'admin@resto.example',
   userInitials = 'AD',
   activePage,
   setActivePage,

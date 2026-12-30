@@ -26,38 +26,29 @@ export default function Container () {
   return (
     <>
       <Seo
-        title='Resto — Restaurant français gastronomique à Paris 4ème'
-        description='Découvrez Resto, restaurant français traditionnel gastronomique à Paris, à deux pas de Notre-Dame. Réservez votre table pour une expérience culinaire authentique.'
+        title='Resto — Restaurant français gastronomique à Douala'
+        description='Découvrez Resto, restaurant français traditionnel gastronomique à Douala. Réservez votre table pour une expérience culinaire authentique.'
         url='/'
-        keywords='restaurant français, Paris, Notre-Dame, cuisine gastronomique, restaurant traditionnel, réservation table Paris'
+        keywords='restaurant français, Douala, cuisine gastronomique, restaurant traditionnel, réservation table Douala'
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Restaurant',
           name: 'Resto',
-          image: ['https://lesdeuxcolombes.fr/og-image.jpg'],
           description:
-            'Restaurant français traditionnel gastronomique à Paris, à deux pas de Notre-Dame',
+            'Restaurant français traditionnel gastronomique à Douala',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: '2, rue de la Colombe',
-            postalCode: '75004',
-            addressLocality: 'Paris',
-            addressCountry: 'FR'
+            streetAddress: "123, rue de l'Exemple",
+            addressLocality: 'Douala',
+            addressCountry: 'CM'
           },
-          telephone: '+33146333708',
-          email: 'contact@lesdeuxcolombes.fr',
-          url: 'https://lesdeuxcolombes.fr',
+          telephone: '+237600000000',
+          email: 'contact@resto.example',
           servesCuisine: [
             'Cuisine Française',
             'Cuisine Française Traditionnelle'
           ],
-          priceRange: '€€€',
           acceptsReservations: true,
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.8',
-            reviewCount: '127'
-          },
           openingHoursSpecification: [
             {
               '@type': 'OpeningHoursSpecification',
@@ -147,7 +138,8 @@ function HeaderTitle () {
 }
 
 function Body () {
-  const adresse = '2, rue de la Colombe, 75004 Paris'
+  // Ville seule : l'adresse fictive pourrait être située chez un vrai établissement
+  const lieuCarte = 'Douala, Cameroun'
   const { t } = useLanguage()
   return (
     <>
@@ -168,18 +160,6 @@ function Body () {
                 alt='Salle du restaurant'
                 className='w-full h-[280px] sm:h-[350px] md:h-[400px] object-cover'
               />
-            </div>
-
-            {/* BADGE */}
-            <div className='absolute bottom-4 right-4 md:right-0 translate-x-5 translate-y-5 md:translate-x-10 md:translate-y-10 bg-[#c9a55c] rounded-2xl shadow-xl h-32 w-32 md:h-40 md:w-40 flex flex-col justify-center items-center text-center'>
-              <div className="font-['Playfair_Display'] text-3xl md:text-4xl text-gray-900">
-                65
-              </div>
-              <div className='text-xs uppercase tracking-widest text-gray-800'>
-                {t.home.ans}
-                <br />
-                {t.home.dHistoire}
-              </div>
             </div>
           </motion.div>
         </div>
@@ -341,24 +321,7 @@ function Body () {
 
       {/* ================= TEMOIGNAGES ================= */}
 
-      <section className='mt-20 px-5'>
-        <div className='flex flex-col items-center text-center'>
-          <span style={{ color: '#C4A060' }} className='text-lg'>
-            {t.home.temoignages}
-          </span>
-
-          <h1 className="font-['Playfair_Display'] text-3xl md:text-5xl font-medium">
-            {t.home.temoignagesTitle}
-          </h1>
-
-          <div className='flex flex-wrap justify-center gap-2 mt-3 text-gray-500'>
-            <Stars />
-            {t.home.temoignagesSub}
-          </div>
-        </div>
-
-        <Commentaire />
-      </section>
+      <Commentaire />
 
       {/* ================= RESERVATION ================= */}
 
@@ -414,7 +377,7 @@ function Body () {
                 <FaLocationDot size={22} style={{ color: '#C4A060' }} />
                 <div className='flex flex-col'>
                   <span style={{ color: '#C4A060' }}>{t.home.adresse}</span>
-                  <span>2, rue de la Colombe, 75004 Paris</span>
+                  <span>123, rue de l&apos;Exemple, Douala, Cameroun</span>
                 </div>
               </div>
 
@@ -423,10 +386,10 @@ function Body () {
                 <div className='flex flex-col'>
                   <span style={{ color: '#C4A060' }}>{t.home.telephone}</span>
                   <a
-                    href='tel:+33146333708'
+                    href='tel:+237600000000'
                     className='hover:text-[#C4A060] transition-colors'
                   >
-                    +33 (0)1 46 33 37 08
+                    +237 600 00 00 00
                   </a>
                 </div>
               </div>
@@ -435,7 +398,7 @@ function Body () {
                 <MdEmail size={22} style={{ color: '#C4A060' }} />
                 <div className='flex flex-col'>
                   <span style={{ color: '#C4A060' }}>{t.home.email}</span>
-                  <span>contact@lesdeuxcolombes.fr</span>
+                  <span>contact@resto.example</span>
                 </div>
               </div>
 
@@ -461,21 +424,21 @@ function Body () {
                 style={{ border: 0 }}
                 loading='lazy'
                 src={`https://www.google.com/maps?q=${encodeURIComponent(
-                  adresse
+                  lieuCarte
                 )}&output=embed`}
               />
             </div>
 
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                adresse
+                lieuCarte
               )}`}
               target='_blank'
               rel='noopener noreferrer'
               className='mt-4 flex items-center justify-center gap-2 bg-[#C4A060] text-ivory px-6 py-3 rounded-full font-medium  text-white text-lg transition group'
             >
               <Navigation size={16} />
-              Get directions
+              {t.contact.itineraire}
               <ExternalLink
                 size={14}
                 className='opacity-60 group-hover:opacity-100 transition'
@@ -489,11 +452,14 @@ function Body () {
 }
 
 function PlatsRecents () {
+  const { lang } = useLanguage()
   const [plats, setPlats] = useState([])
 
   useEffect(() => {
+    let active = true
+
     carteApi
-      .getCarte('fr')
+      .getCarte(lang)
       .then(categories => {
         const platsRecents = categories
           .flatMap(categorie => categorie.plats || [])
@@ -501,12 +467,16 @@ function PlatsRecents () {
           .sort((a, b) => new Date(b.dateCreation) - new Date(a.dateCreation))
           .slice(0, 3)
 
-        setPlats(platsRecents)
+        if (active) setPlats(platsRecents)
       })
       .catch(error => {
         console.error('Erreur lors du chargement des plats récents', error)
       })
-  }, [])
+
+    return () => {
+      active = false
+    }
+  }, [lang])
 
   return plats.map(plat => (
     <Carte
@@ -553,14 +523,4 @@ function GalerieRecente () {
       />
     </div>
   ))
-}
-
-function Stars () {
-  return (
-    <div className='flex gap-0.5 text-amber-400 text-sm mb-4'>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i}>★</span>
-      ))}
-    </div>
-  )
 }

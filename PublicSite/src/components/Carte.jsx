@@ -10,7 +10,7 @@ export default function Carte({name,description,image,price}) {
           alt={name}
         />
         <span style={{ backgroundColor: "#C4A060" }} className="absolute top-3 right-3 bg-white/90  text-gray-900  text-sm font-semibold px-3 py-1 rounded-full shadow-md">
-      {price} €
+      {price?.toLocaleString('fr-FR')} FCFA
     </span>
         </div>
         
