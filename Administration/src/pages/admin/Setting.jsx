@@ -206,13 +206,14 @@ export default function Parametres () {
         ...(adminForm.motDePasse ? { motDePasse: adminForm.motDePasse } : {})
       }
 
-      const horairesTexte = serialiserHoraires(horairesParJour)
+      // L'API remplace toute la fiche : on renvoie les coordonnées actuelles pour ne pas les effacer
+      const coordonnees = await contactInfosApi.get()
 
       await Promise.all([
         utilisateursApi.modifierMoi(payload),
         contactInfosApi.modifier({
-          horairesFr: horairesTexte,
-          horairesEn: horairesTexte
+          ...coordonnees,
+          horairesFr: serialiserHoraires(horairesParJour)
         })
       ])
 

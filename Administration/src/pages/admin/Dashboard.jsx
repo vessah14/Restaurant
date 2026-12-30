@@ -26,8 +26,7 @@ import StatistiquesDashboard from './StatistiquesDashboard'
 
 const GOLD = '#C4A060'
 
-export default function Dashboard () {
-  const [periode, setPeriode] = useState('7j')
+export default function Dashboard ({ onVoirReservations }) {
   const [activeView, setActiveView] = useState('overview')
 
   const [stats, setStats] = useState({
@@ -291,22 +290,7 @@ export default function Dashboard () {
                 <h2 className="font-['Playfair_Display'] text-lg font-semibold text-gray-800">
                   Visiteurs & Réservations
                 </h2>
-                <div className='flex gap-1'>
-                  {['7j', '30j', '3m', '12m'].map(p => (
-                    <button
-                      key={p}
-                      onClick={() => setPeriode(p)}
-                      className={`px-3 py-1 text-xs font-semibold rounded-full transition ${
-                        periode === p
-                          ? 'text-white'
-                          : 'text-gray-500 hover:bg-gray-100'
-                      }`}
-                      style={periode === p ? { backgroundColor: GOLD } : {}}
-                    >
-                      {p}
-                    </button>
-                  ))}
-                </div>
+                <span className='text-sm text-gray-500'>7 derniers jours</span>
               </div>
 
               <ResponsiveContainer width='100%' height={280}>
@@ -484,13 +468,13 @@ export default function Dashboard () {
                 <h2 className="font-['Playfair_Display'] text-lg font-semibold text-gray-800">
                   Réservations récentes
                 </h2>
-                <a
-                  href='/admin/reservation'
+                <button
+                  onClick={onVoirReservations}
                   className='text-sm font-semibold hover:underline'
                   style={{ color: GOLD }}
                 >
                   Voir tout →
-                </a>
+                </button>
               </div>
 
               {reservationsRecentes.length === 0 ? (

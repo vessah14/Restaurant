@@ -2,6 +2,18 @@ import { useState, useEffect } from 'react'
 import { X, Upload, ImagePlus } from 'lucide-react'
 import { platsApi } from '../../api'
 import { resolveMediaUrl } from '../../api/client'
+import AppModal from '../../components/AppModal'
+
+const FORMULAIRE_VIDE = {
+  nom: '',
+  description: '',
+  nomEn: '',
+  descriptionEn: '',
+  prix: '',
+  imageFile: null,
+  existingImageUrl: '',
+  categorie: 'plats'
+}
 
 const categories = [
   { key: 'entrees', label: 'Entrées', code: 'entrees' },
@@ -25,14 +37,9 @@ export default function Menu () {
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState(null)
   const [imagePreviewUrl, setImagePreviewUrl] = useState('')
-  const [formData, setFormData] = useState({
-    nom: '',
-    description: '',
-    prix: '',
-    imageFile: null,
-    existingImageUrl: '',
-    categorie: 'plats'
-  })
+  const [formData, setFormData] = useState(FORMULAIRE_VIDE)
+  const [ouvertureId, setOuvertureId] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
 
   useEffect(() => {
     chargerPlats()
@@ -71,6 +78,7 @@ export default function Menu () {
       }
     } catch (error) {
       console.error('Erreur lors du chargement des plats', error)
+      setMessageErreur('Les plats n’ont pas pu être chargés. Rechargez la page.')
     }
   }
 
@@ -86,13 +94,16 @@ export default function Menu () {
       formDataToSend.append('ordreAffichage', plat.ordreAffichage)
       formDataToSend.append('nomFr', plat.nom)
       formDataToSend.append('descriptionFr', plat.description || '')
-      formDataToSend.append('nomEn', plat.nom)
-      formDataToSend.append('descriptionEn', plat.description || '')
 
       await platsApi.modifier(id, formDataToSend)
       await chargerPlats()
     } catch (error) {
       console.error('Erreur lors de la modification du plat', error)
+      setMessageErreur(
+        `Le plat n’a pas été ${
+          currentStatus ? 'désactivé' : 'activé'
+        }. Vérifiez la connexion, puis réessayez.`
+      )
     } finally {
       setUpdatingId(null)
     }
@@ -131,17 +142,17 @@ export default function Menu () {
       return
     }
 
+    const categorieId = categoryIds[formData.categorie]
+    if (!categorieId) {
+      setUploadError(
+        'La catégorie choisie est introuvable. Rechargez la page, puis réessayez.'
+      )
+      return
+    }
+
     setUploading(true)
 
     try {
-      const categorieId = categoryIds[formData.categorie]
-
-      if (!categorieId) {
-        throw new Error(
-          'La categorie selectionnee est introuvable. Rechargez la page puis reessayez.'
-        )
-      }
-
       const formDataToSend = new FormData()
       formDataToSend.append('categorieId', String(categorieId))
       formDataToSend.append('prix', formData.prix || '0')
@@ -153,8 +164,8 @@ export default function Menu () {
       )
       formDataToSend.append('nomFr', formData.nom)
       formDataToSend.append('descriptionFr', formData.description || '')
-      formDataToSend.append('nomEn', formData.nom)
-      formDataToSend.append('descriptionEn', formData.description || '')
+      formDataToSend.append('nomEn', formData.nomEn)
+      formDataToSend.append('descriptionEn', formData.descriptionEn)
       formDataToSend.append(
         'disponible',
         editingId
@@ -172,22 +183,11 @@ export default function Menu () {
         await platsApi.creer(formDataToSend)
       }
       await chargerPlats()
-      setShowModal(false)
-      setEditingId(null)
-      setFormData({
-        nom: '',
-        description: '',
-        prix: '',
-        imageFile: null,
-        categorie: 'plats'
-      })
+      closeModal()
     } catch (error) {
       console.error("Erreur lors de l'enregistrement du plat", error)
       setUploadError(
-        error?.message ||
-          (editingId
-            ? 'Impossible de modifier le plat.'
-            : "Impossible d'ajouter le plat.")
+        'Le plat n’a pas été enregistré. Vos textes sont toujours là : vérifiez la connexion, puis réessayez.'
       )
     } finally {
       setUploading(false)
@@ -199,35 +199,41 @@ export default function Menu () {
     setShowModal(true)
   }
 
-  const openEditModal = id => {
+  const openEditModal = async id => {
     const plat = allItems.find(item => item.id === id)
     if (!plat) return
 
-    setEditingId(id)
-    setFormData({
-      nom: plat.nom || '',
-      description: plat.description || '',
-      prix: plat.prix ?? '',
-      imageFile: null,
-      existingImageUrl: plat.imageUrl || '',
-      categorie: plat.categorieCode || 'plats'
-    })
-    setUploadError(null)
-    setShowModal(true)
+    setOuvertureId(id)
+    try {
+      const anglais = (await platsApi.getAll('en')).find(p => p.id === id)
+      setEditingId(id)
+      setFormData({
+        nom: plat.nom || '',
+        description: plat.description || '',
+        nomEn: anglais?.nom || '',
+        descriptionEn: anglais?.description || '',
+        prix: plat.prix ?? '',
+        imageFile: null,
+        existingImageUrl: plat.imageUrl || '',
+        categorie: plat.categorieCode || 'plats'
+      })
+      setUploadError(null)
+      setShowModal(true)
+    } catch (error) {
+      console.error("Erreur lors de l'ouverture du plat", error)
+      setMessageErreur(
+        'Le plat n’a pas pu être ouvert. Vérifiez la connexion, puis réessayez.'
+      )
+    } finally {
+      setOuvertureId(null)
+    }
   }
 
   const closeModal = () => {
     setShowModal(false)
     setEditingId(null)
     setUploadError(null)
-    setFormData({
-      nom: '',
-      description: '',
-      prix: '',
-      imageFile: null,
-      existingImageUrl: '',
-      categorie: 'plats'
-    })
+    setFormData(FORMULAIRE_VIDE)
   }
 
   const activeCategory = categories.find(c => c.key === active)
@@ -266,6 +272,7 @@ export default function Menu () {
         </div>
         <button
           onClick={openModal}
+          disabled={ouvertureId !== null}
           className='w-full sm:w-auto rounded-lg bg-[#D9A15C] px-4 py-2.5 text-sm font-bold text-[#1A1D24] hover:bg-[#cd934f] transition-colors'
         >
           + Ajouter un élément
@@ -342,9 +349,10 @@ export default function Menu () {
               <div className='flex gap-2'>
                 <button
                   onClick={() => openEditModal(item.id)}
-                  className='flex-1 rounded-lg border border-[#E2DCCB] bg-white py-2.5 text-[13px] font-semibold text-[#1A1D24] hover:bg-[#F7F4EC] transition-colors'
+                  disabled={ouvertureId !== null}
+                  className='flex-1 rounded-lg border border-[#E2DCCB] bg-white py-2.5 text-[13px] font-semibold text-[#1A1D24] hover:bg-[#F7F4EC] transition-colors disabled:opacity-50'
                 >
-                  Modifier
+                  {ouvertureId === item.id ? 'Ouverture...' : 'Modifier'}
                 </button>
                 <button
                   type='button'
@@ -417,6 +425,45 @@ export default function Menu () {
                   rows={3}
                   className='w-full resize-y rounded-lg border border-[#E2DCCB] px-4 py-3 text-sm text-[#1A1D24] focus:outline-none focus:ring-2 focus:ring-[#D9A15C]'
                 />
+              </div>
+
+              <div>
+                <label
+                  htmlFor='plat-nom-en'
+                  className='block text-xs font-bold tracking-[0.03em] text-[#C17A3E] mb-2'
+                >
+                  NOM (ANGLAIS - optionnel)
+                </label>
+                <input
+                  id='plat-nom-en'
+                  type='text'
+                  name='nomEn'
+                  value={formData.nomEn}
+                  onChange={handleInputChange}
+                  maxLength={150}
+                  className='w-full rounded-lg border border-[#E2DCCB] px-4 py-3 text-sm text-[#1A1D24] focus:outline-none focus:ring-2 focus:ring-[#D9A15C]'
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor='plat-description-en'
+                  className='block text-xs font-bold tracking-[0.03em] text-[#C17A3E] mb-2'
+                >
+                  DESCRIPTION (ANGLAIS - optionnel)
+                </label>
+                <textarea
+                  id='plat-description-en'
+                  name='descriptionEn'
+                  value={formData.descriptionEn}
+                  onChange={handleInputChange}
+                  rows={3}
+                  className='w-full resize-y rounded-lg border border-[#E2DCCB] px-4 py-3 text-sm text-[#1A1D24] focus:outline-none focus:ring-2 focus:ring-[#D9A15C]'
+                />
+                <p className='mt-1.5 text-xs text-[#8A8471]'>
+                  Un champ anglais laissé vide garde le texte anglais déjà
+                  enregistré. S’il n’y en a pas, le site affiche le français.
+                </p>
               </div>
 
               <div>
@@ -526,6 +573,13 @@ export default function Menu () {
             </form>
           </div>
         </div>
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
+        />
       )}
     </div>
   )

@@ -11,6 +11,7 @@ export default function Messages () {
   const [showReplyModal, setShowReplyModal] = useState(false)
   const [replyText, setReplyText] = useState('')
   const [messageToDelete, setMessageToDelete] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
 
   useEffect(() => {
     chargerMessages()
@@ -25,6 +26,9 @@ export default function Messages () {
       setMessages(data)
     } catch (error) {
       console.error('Erreur lors du chargement des messages', error)
+      setMessageErreur(
+        'Les messages n’ont pas pu être chargés. Rechargez la page.'
+      )
     } finally {
       setLoading(false)
     }
@@ -36,6 +40,9 @@ export default function Messages () {
       chargerMessages()
     } catch (error) {
       console.error('Erreur lors du marquage comme lu', error)
+      setMessageErreur(
+        'Le message n’a pas été marqué comme lu. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -50,6 +57,9 @@ export default function Messages () {
       chargerMessages()
     } catch (error) {
       console.error('Erreur lors de la réponse', error)
+      setMessageErreur(
+        'La réponse n’a pas été enregistrée. Votre texte est toujours là : vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -59,6 +69,9 @@ export default function Messages () {
       chargerMessages()
     } catch (error) {
       console.error('Erreur lors de la suppression', error)
+      setMessageErreur(
+        'Le message n’a pas été supprimé. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -298,6 +311,13 @@ export default function Messages () {
             await handleSupprimer(messageToDelete)
             setMessageToDelete(null)
           }}
+        />
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
         />
       )}
     </div>

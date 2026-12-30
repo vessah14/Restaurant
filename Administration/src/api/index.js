@@ -88,7 +88,7 @@ export const statistiquesApi = {
 export const platsApi = {
   getCarte: () => api.get('/api/Plats/carte'),
   // Récupérer tous les plats
-  getAll: () => api.get("/api/Plats"),
+  getAll: (langue = 'fr') => api.get(`/api/Plats?langue=${langue}`),
 
   // Récupérer un plat par ID
   getById: (id) => api.get(`/api/Plats/${id}`),

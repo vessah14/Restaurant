@@ -67,13 +67,17 @@ namespace Backend.Services
             }
             trFr.Horaires = dto.HorairesFr;
 
-            var trEn = await _context.ContactInfosTraductions.FirstOrDefaultAsync(t => t.Langue == "en");
-            if (trEn is null)
+            // Sans texte anglais envoyé, on garde l'existant
+            if (!string.IsNullOrWhiteSpace(dto.HorairesEn))
             {
-                trEn = new ContactInfosTraduction { Langue = "en" };
-                _context.ContactInfosTraductions.Add(trEn);
+                var trEn = await _context.ContactInfosTraductions.FirstOrDefaultAsync(t => t.Langue == "en");
+                if (trEn is null)
+                {
+                    trEn = new ContactInfosTraduction { Langue = "en" };
+                    _context.ContactInfosTraductions.Add(trEn);
+                }
+                trEn.Horaires = dto.HorairesEn;
             }
-            trEn.Horaires = dto.HorairesEn;
 
             await _context.SaveChangesAsync();
 

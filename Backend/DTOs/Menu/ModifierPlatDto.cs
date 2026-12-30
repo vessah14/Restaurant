@@ -12,7 +12,7 @@ namespace Backend.Dtos.Menu
         public string NomFr { get; set; } = string.Empty;
         public string? DescriptionFr { get; set; }
 
-        public string NomEn { get; set; } = string.Empty;
+        public string? NomEn { get; set; }
         public string? DescriptionEn { get; set; }
     }
 }

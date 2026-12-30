@@ -46,6 +46,7 @@ export default function Avis () {
   const [tab, setTab] = useState('attente')
   const [reviews, setReviews] = useState([])
   const [reviewToDelete, setReviewToDelete] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
 
   useEffect(() => {
     chargerAvis()
@@ -67,6 +68,9 @@ export default function Avis () {
       setReviews(formattedReviews)
     } catch (error) {
       console.error('Erreur lors du chargement des avis', error)
+      setMessageErreur(
+        'Les avis n’ont pas pu être chargés. Rechargez la page.'
+      )
     }
   }
 
@@ -80,6 +84,11 @@ export default function Avis () {
       await chargerAvis()
     } catch (error) {
       console.error("Erreur lors de la modération de l'avis", error)
+      setMessageErreur(
+        action === 'approuver'
+          ? 'L’avis n’a pas été publié. Vérifiez la connexion, puis réessayez.'
+          : 'L’avis n’a pas été refusé. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -89,6 +98,9 @@ export default function Avis () {
       await chargerAvis()
     } catch (error) {
       console.error("Erreur lors de la suppression de l'avis", error)
+      setMessageErreur(
+        'L’avis n’a pas été supprimé. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -240,6 +252,13 @@ export default function Avis () {
             await supprimerAvis(reviewToDelete.id)
             setReviewToDelete(null)
           }}
+        />
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
         />
       )}
     </div>

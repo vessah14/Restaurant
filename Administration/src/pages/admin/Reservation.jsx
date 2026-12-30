@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
-import { Check, X, Search, Calendar } from 'lucide-react'
+import { Check, X, Search, Calendar, MessageSquare } from 'lucide-react'
 import { reservationsApi } from '../../api'
 import AppModal from '../../components/AppModal'
 
@@ -55,6 +55,16 @@ function ReservationModal ({ reservation, onClose, onStatusChange, onDelete }) {
           <Row label='Personnes' value={reservation.pers} />
           <Row label='Téléphone' value={reservation.tel} />
           <Row label='Email' value={reservation.email} />
+          {reservation.message && (
+            <div>
+              <span className='text-xs font-semibold tracking-wide text-slate-500 uppercase'>
+                Message du client
+              </span>
+              <p className='mt-1.5 whitespace-pre-wrap break-words rounded-lg bg-amber-50 px-3 py-2.5 text-sm text-slate-800'>
+                {reservation.message}
+              </p>
+            </div>
+          )}
 
           <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1'>
             <span className='text-xs font-semibold tracking-wide text-slate-500 uppercase'>
@@ -79,7 +89,7 @@ function ReservationModal ({ reservation, onClose, onStatusChange, onDelete }) {
             onClick={handleDelete}
             className='flex-1 rounded-full border border-red-300 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 transition-colors'
           >
-            Supprimer
+            Annuler la réservation
           </button>
           <button
             onClick={onClose}
@@ -90,6 +100,18 @@ function ReservationModal ({ reservation, onClose, onStatusChange, onDelete }) {
         </div>
       </div>
     </div>
+  )
+}
+
+function RepereMessage ({ message }) {
+  if (!message) return null
+  return (
+    <span
+      title='Le client a laissé un message'
+      className='ml-2 inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 align-middle text-[11px] font-medium text-amber-700'
+    >
+      <MessageSquare size={12} /> Message
+    </span>
   )
 }
 
@@ -157,7 +179,10 @@ function CalendarView ({ reservations, onSelect }) {
                     <p className='text-sm font-medium text-slate-800 truncate'>
                       {r.client}
                     </p>
-                    <p className='text-xs text-slate-500'>{r.pers} personnes</p>
+                    <p className='text-xs text-slate-500'>
+                      {r.pers} personnes
+                      <RepereMessage message={r.message} />
+                    </p>
                   </div>
                   <span
                     className={`shrink-0 inline-block rounded-md px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium ${status.className}`}
@@ -214,6 +239,7 @@ function ReservationCard ({ r, onSelect, onConfirm, onCancel }) {
           <p className='font-medium text-slate-800 truncate'>{r.client}</p>
           <p className='text-xs text-slate-500 mt-0.5'>
             {r.date} · {r.heure} · {r.pers} pers.
+            <RepereMessage message={r.message} />
           </p>
         </div>
         <span
@@ -263,6 +289,7 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
   const [filter, setFilter] = useState('tous')
   const [view, setView] = useState('tableau')
   const [reservationToDelete, setReservationToDelete] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
 
   useEffect(() => {
     chargerReservations()
@@ -283,11 +310,15 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
         pers: resa.nombrePersonnes,
         tel: resa.telephone,
         email: resa.email,
+        message: resa.message?.trim(),
         statut: resa.statut
       }))
       setReservations(formattedReservations)
     } catch (error) {
       console.error('Erreur lors du chargement des réservations', error)
+      setMessageErreur(
+        'La liste des réservations n’a pas pu être chargée. Rechargez la page.'
+      )
     }
   }
 
@@ -299,6 +330,9 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
       setSelected(prev => (prev && prev.id === id ? { ...prev, statut } : prev))
     } catch (error) {
       console.error('Erreur lors de la modification du statut', error)
+      setMessageErreur(
+        'Le statut de la réservation n’a pas été modifié. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -310,7 +344,10 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
       await chargerReservations()
       onDelete?.(id)
     } catch (error) {
-      console.error('Erreur lors de la suppression de la réservation', error)
+      console.error("Erreur lors de l'annulation de la réservation", error)
+      setMessageErreur(
+        'La réservation n’a pas été annulée. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -436,6 +473,7 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
                     >
                       <td className='px-5 py-3.5 font-medium text-slate-800 whitespace-nowrap'>
                         {r.client}
+                        <RepereMessage message={r.message} />
                       </td>
                       <td className='px-5 py-3.5 text-slate-500 whitespace-nowrap'>
                         {r.date}
@@ -514,16 +552,23 @@ function ReservationsPage ({ onStatusChange, onDelete }) {
       />
       {reservationToDelete && (
         <AppModal
-          title='Supprimer la réservation ?'
-          message={`Supprimer définitivement la réservation de ${reservationToDelete.client} ?`}
-          cancelLabel='Annuler'
-          confirmLabel='Supprimer'
+          title='Annuler la réservation ?'
+          message={`La réservation de ${reservationToDelete.client} passera au statut « Annulée ». Elle restera visible dans la liste.`}
+          cancelLabel='Retour'
+          confirmLabel='Annuler la réservation'
           danger
           onClose={() => setReservationToDelete(null)}
           onConfirm={async () => {
             await handleDelete(reservationToDelete.id)
             setReservationToDelete(null)
           }}
+        />
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
         />
       )}
     </div>

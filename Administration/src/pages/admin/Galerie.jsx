@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Plus, Star, Trash2, X, Upload, ImagePlus } from 'lucide-react'
 import { galerieApi } from '../../api'
 import { resolveMediaUrl } from '../../api/client'
+import AppModal from '../../components/AppModal'
 
 const filters = ['Toutes', 'Restaurant', 'Plats', 'Ambiance', 'Événements']
 
@@ -19,6 +20,8 @@ export default function Galerie () {
   const [showModal, setShowModal] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState(null)
+  const [imageASupprimer, setImageASupprimer] = useState(null)
+  const [messageErreur, setMessageErreur] = useState('')
   const [formData, setFormData] = useState({
     titre: '',
     categorie: 'interieur',
@@ -42,6 +45,9 @@ export default function Galerie () {
       setImages(formattedImages)
     } catch (error) {
       console.error('Erreur lors du chargement des images', error)
+      setMessageErreur(
+        'Les photos n’ont pas pu être chargées. Rechargez la page.'
+      )
     }
   }
 
@@ -51,6 +57,9 @@ export default function Galerie () {
       await chargerImages()
     } catch (error) {
       console.error("Erreur lors de la suppression de l'image", error)
+      setMessageErreur(
+        'La photo n’a pas été supprimée. Vérifiez la connexion, puis réessayez.'
+      )
     }
   }
 
@@ -105,7 +114,9 @@ export default function Galerie () {
       closeModal()
     } catch (error) {
       console.error("Erreur lors de l'ajout de l'image", error)
-      setUploadError(error.message || "Erreur lors de l'ajout de l'image")
+      setUploadError(
+        'La photo n’a pas été ajoutée. Vérifiez la connexion et le fichier (JPG, PNG ou WEBP, 10 Mo maximum), puis réessayez.'
+      )
     } finally {
       setUploading(false)
     }
@@ -202,7 +213,8 @@ export default function Galerie () {
             </div>
 
             <button
-              onClick={() => supprimerImage(img.id)}
+              onClick={() => setImageASupprimer(img)}
+              aria-label='Supprimer la photo'
               className='absolute top-2 right-2 p-1.5 rounded-full bg-black/55 text-white hover:bg-red-500 transition-colors opacity-0 group-hover:opacity-100'
             >
               <Trash2 size={14} />
@@ -334,6 +346,27 @@ export default function Galerie () {
             </form>
           </div>
         </div>
+      )}
+      {imageASupprimer && (
+        <AppModal
+          title='Supprimer la photo ?'
+          message={`« ${imageASupprimer.title} » sera supprimée définitivement du site.`}
+          cancelLabel='Annuler'
+          confirmLabel='Supprimer'
+          danger
+          onClose={() => setImageASupprimer(null)}
+          onConfirm={() => {
+            supprimerImage(imageASupprimer.id)
+            setImageASupprimer(null)
+          }}
+        />
+      )}
+      {messageErreur && (
+        <AppModal
+          title='Erreur'
+          message={messageErreur}
+          onClose={() => setMessageErreur('')}
+        />
       )}
     </div>
   )

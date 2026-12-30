@@ -51,7 +51,8 @@ namespace Backend.Services
                 .OrderBy(p => p.OrdreAffichage)
                 .ToListAsync();
 
-            return plats.Select(p => MapVersDto(p, langue, p.Categorie?.Code ?? string.Empty));
+            // Liste d'administration : pas de repli, pour distinguer un anglais manquant
+            return plats.Select(p => MapVersDto(p, langue, p.Categorie?.Code ?? string.Empty, repliFrancais: false));
         }
 
         public async Task<PlatDto?> GetByIdAsync(long id, string langue)
@@ -96,10 +97,10 @@ namespace Backend.Services
                 DateMaj = DateTime.UtcNow,
                 Traductions = new List<PlatTraduction>
                 {
-                    new() { Langue = "fr", Nom = dto.NomFr, Description = dto.DescriptionFr },
-                    new() { Langue = "en", Nom = dto.NomEn, Description = dto.DescriptionEn }
+                    new() { Langue = "fr", Nom = dto.NomFr, Description = dto.DescriptionFr }
                 }
             };
+            AppliquerAnglais(plat, dto.NomEn, dto.DescriptionEn);
 
             _context.Plats.Add(plat);
             await _context.SaveChangesAsync();
@@ -149,12 +150,7 @@ namespace Backend.Services
                 trFr.Description = dto.DescriptionFr;
             }
 
-            var trEn = plat.Traductions.FirstOrDefault(t => t.Langue == "en");
-            if (trEn is not null)
-            {
-                trEn.Nom = dto.NomEn;
-                trEn.Description = dto.DescriptionEn;
-            }
+            AppliquerAnglais(plat, dto.NomEn, dto.DescriptionEn);
 
             await _context.SaveChangesAsync();
 
@@ -186,16 +182,33 @@ namespace Backend.Services
             return true;
         }
 
-        private static PlatDto MapVersDto(Plat p, string langue, string categorieCode)
+        // Un champ anglais vide laisse le texte existant ; la traduction n'est créée que si un champ est rempli
+        private static void AppliquerAnglais(Plat plat, string? nom, string? description)
+        {
+            if (string.IsNullOrWhiteSpace(nom) && string.IsNullOrWhiteSpace(description)) return;
+
+            var trEn = plat.Traductions.FirstOrDefault(t => t.Langue == "en");
+            if (trEn is null)
+            {
+                trEn = new PlatTraduction { Langue = "en" };
+                plat.Traductions.Add(trEn);
+            }
+
+            if (!string.IsNullOrWhiteSpace(nom)) trEn.Nom = nom;
+            if (!string.IsNullOrWhiteSpace(description)) trEn.Description = description;
+        }
+
+        private static PlatDto MapVersDto(Plat p, string langue, string categorieCode, bool repliFrancais = true)
         {
             var traduction = p.Traductions.FirstOrDefault(t => t.Langue == langue);
+            var francais = repliFrancais ? p.Traductions.FirstOrDefault(t => t.Langue == "fr") : null;
 
             return new PlatDto
             {
                 Id = p.Id,
                 CategorieCode = categorieCode,
-                Nom = traduction?.Nom ?? string.Empty,
-                Description = traduction?.Description,
+                Nom = (string.IsNullOrWhiteSpace(traduction?.Nom) ? francais?.Nom : traduction.Nom) ?? string.Empty,
+                Description = string.IsNullOrWhiteSpace(traduction?.Description) ? francais?.Description : traduction.Description,
                 Prix = p.Prix,
                 ImageUrl = p.ImageUrl,
                 Disponible = p.Disponible,

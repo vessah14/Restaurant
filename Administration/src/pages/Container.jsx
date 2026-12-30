@@ -87,7 +87,11 @@ export default function Container ({
   const renderContent = () => {
     switch (activePage) {
       case 'dashboard':
-        return <Dashboard />
+        return (
+          <Dashboard
+            onVoirReservations={() => setActivePage('reservations')}
+          />
+        )
 
       case 'reservations':
         return <Reservation />

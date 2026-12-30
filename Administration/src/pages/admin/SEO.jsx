@@ -65,20 +65,34 @@ export default function SEO () {
 
   useEffect(() => {
     if (!active) return
+    let obsolete = false
     setPageData(null)
-    chargerPageData()
+    lirePage(active)
+      .then(data => {
+        if (!obsolete) setPageData(data)
+      })
+      .catch(error => {
+        console.error('Erreur lors du chargement des données de la page', error)
+        if (obsolete) return
+        setModalMessage({
+          title: 'Erreur',
+          message: 'La page n’a pas pu être chargée. Rechargez la page.'
+        })
+      })
+    return () => {
+      obsolete = true
+    }
   }, [active])
 
-  const chargerPageData = async () => {
-    try {
-      const data = await pagesApi.getBySlug(active, 'fr')
-      setPageData(data)
-      setPages(current =>
-        current.map(item => (item.key === active ? decoratePage(data) : item))
-      )
-    } catch (error) {
-      console.error('Erreur lors du chargement des données de la page', error)
-    }
+  const lirePage = async slug => {
+    const [francais, anglais] = await Promise.all([
+      pagesApi.getBySlug(slug, 'fr'),
+      pagesApi.getBySlug(slug, 'en')
+    ])
+    setPages(current =>
+      current.map(item => (item.key === slug ? decoratePage(francais) : item))
+    )
+    return { ...francais, anglais }
   }
 
   const sauvegarderPage = async () => {
@@ -87,9 +101,18 @@ export default function SEO () {
         titreFr: pageData?.titre || '',
         contenuFr: pageData?.contenu || '',
         metaTitreFr: pageData?.metaTitre || '',
-        metaDescriptionFr: pageData?.metaDescription || ''
+        metaDescriptionFr: pageData?.metaDescription || '',
+        contenuEn: pageData?.anglais?.contenu || '',
+        metaTitreEn: pageData?.anglais?.metaTitre || '',
+        metaDescriptionEn: pageData?.anglais?.metaDescription || ''
       })
-      await chargerPageData()
+      lirePage(active)
+        .then(data =>
+          setPageData(current => (current?.slug === data.slug ? data : current))
+        )
+        .catch(error =>
+          console.error('Erreur lors du rechargement de la page', error)
+        )
       setModalMessage({
         title: 'Modifications enregistrées',
         message: 'Les modifications ont bien été enregistrées.'
@@ -107,11 +130,19 @@ export default function SEO () {
     setPageData(prev => ({ ...prev, [field]: value }))
   }
 
+  const handleAnglais = (field, value) => {
+    setPageData(prev => ({
+      ...prev,
+      anglais: { ...prev?.anglais, [field]: value }
+    }))
+  }
+
   const d = pageData || {
     metaTitre: '',
     metaDescription: '',
     contenu: ''
   }
+  const en = d.anglais || {}
 
   if (error) {
     return <div className='p-8 text-sm text-[#C0554A]'>{error}</div>
@@ -228,6 +259,33 @@ export default function SEO () {
                 onChange={e => handleChange('contenu', e.target.value)}
               />
 
+              <Field
+                label='TITRE SEO (ANGLAIS - optionnel)'
+                count={`(${en.metaTitre?.length || 0}/65)`}
+                error={(en.metaTitre?.length || 0) > 65}
+                value={en.metaTitre || ''}
+                onChange={e => handleAnglais('metaTitre', e.target.value)}
+              />
+
+              <Field
+                label='MÉTA-DESCRIPTION (ANGLAIS - optionnel)'
+                count={`(${en.metaDescription?.length || 0}/160)`}
+                value={en.metaDescription || ''}
+                textarea
+                onChange={e => handleAnglais('metaDescription', e.target.value)}
+              />
+
+              <Field
+                label='CONTENU (ANGLAIS - optionnel)'
+                value={en.contenu || ''}
+                textarea
+                onChange={e => handleAnglais('contenu', e.target.value)}
+              />
+              <p className='-mt-3 mb-5 text-xs text-[#8A8471]'>
+                Un champ anglais laissé vide garde le texte anglais déjà
+                enregistré.
+              </p>
+
               <div className='mb-5 rounded-lg border border-[#EAE4D6] bg-[#F7F4EC] px-4 py-3.5 overflow-hidden'>
                 <div className='mb-1.5 text-xs text-[#8A8471]'>
                   Aperçu Google
@@ -245,7 +303,8 @@ export default function SEO () {
 
               <button
                 onClick={sauvegarderPage}
-                className='w-full rounded-lg bg-[#0B1F3A] py-3.5 text-sm font-bold text-white hover:bg-[#132a4d] transition-colors'
+                disabled={!pageData?.slug}
+                className='w-full rounded-lg bg-[#0B1F3A] py-3.5 text-sm font-bold text-white hover:bg-[#132a4d] transition-colors disabled:opacity-50'
               >
                 Enregistrer les modifications
               </button>

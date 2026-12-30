@@ -20,14 +20,6 @@ const emptySeries = {
   Inscrits: []
 }
 
-const periods = [
-  "Aujourd'hui",
-  '7 derniers jours',
-  '30 derniers jours',
-  '3 mois',
-  '12 mois'
-]
-
 // ---------------------------------------------------------------------------
 // Small helpers
 // ---------------------------------------------------------------------------
@@ -53,7 +45,6 @@ function CustomTooltip ({ active, payload, label }) {
 // ---------------------------------------------------------------------------
 
 export default function StatistiquesDashboard () {
-  const [period, setPeriod] = useState('30 derniers jours')
   const [metric, setMetric] = useState('Visiteurs')
   const [series, setSeries] = useState(emptySeries)
   const [pages, setPages] = useState([])
@@ -101,33 +92,15 @@ export default function StatistiquesDashboard () {
               Analyse de l'activité du site
             </p>
           </div>
-
-          <div className='flex items-center gap-1 rounded-full bg-white/60 p-1'>
-            {periods.map(p => {
-              const active = p === period
-              return (
-                <button
-                  key={p}
-                  onClick={() => setPeriod(p)}
-                  className={[
-                    'rounded-full px-4 py-1.5 text-sm transition-colors',
-                    active
-                      ? 'bg-[#C99A3B] font-medium text-white shadow-sm'
-                      : 'text-[#6B6459] hover:text-[#1B2333]'
-                  ].join(' ')}
-                >
-                  {p}
-                </button>
-              )
-            })}
-          </div>
         </div>
 
-        {/* Évolution mensuelle */}
+        {/* Évolution */}
         <div className='mb-6 rounded-2xl border border-[#E7E1D2] bg-white p-6 shadow-sm'>
           <div className='mb-6 flex flex-wrap items-center justify-between gap-4'>
             <h2 className='text-base font-semibold text-[#1B2333]'>
-              Évolution mensuelle
+              {metric === 'Inscrits'
+                ? 'Total des clients inscrits'
+                : 'Évolution sur les 7 derniers jours'}
             </h2>
             <div className='flex items-center gap-1 rounded-full bg-[#F4F1EA] p-1'>
               {Object.keys(series).map(m => {
@@ -175,8 +148,7 @@ export default function StatistiquesDashboard () {
                   dy={10}
                 />
                 <YAxis
-                  domain={[0, 16000]}
-                  ticks={[0, 4000, 8000, 12000, 16000]}
+                  allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: '#9C9686', fontSize: 12 }}

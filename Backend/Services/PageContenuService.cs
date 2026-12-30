@@ -79,17 +79,22 @@ namespace Backend.Services
             trFr.MetaDescription = dto.MetaDescriptionFr;
             trFr.DateMaj = DateTime.UtcNow;
 
-            var trEn = page.Contenus.FirstOrDefault(c => c.Langue == "en");
-            if (trEn is null)
+            // Un champ anglais vide laisse le texte existant ; la traduction n'est créée que si un champ est rempli
+            var textesEn = new[] { dto.TitreEn, dto.ContenuEn, dto.MetaTitreEn, dto.MetaDescriptionEn };
+            if (textesEn.Any(texte => !string.IsNullOrWhiteSpace(texte)))
             {
-                trEn = new PageContenu { PageId = page.Id, Langue = "en" };
-                _context.PagesContenu.Add(trEn);
+                var trEn = page.Contenus.FirstOrDefault(c => c.Langue == "en");
+                if (trEn is null)
+                {
+                    trEn = new PageContenu { PageId = page.Id, Langue = "en" };
+                    _context.PagesContenu.Add(trEn);
+                }
+                if (!string.IsNullOrWhiteSpace(dto.TitreEn)) trEn.Titre = dto.TitreEn;
+                if (!string.IsNullOrWhiteSpace(dto.ContenuEn)) trEn.Contenu = dto.ContenuEn;
+                if (!string.IsNullOrWhiteSpace(dto.MetaTitreEn)) trEn.MetaTitre = dto.MetaTitreEn;
+                if (!string.IsNullOrWhiteSpace(dto.MetaDescriptionEn)) trEn.MetaDescription = dto.MetaDescriptionEn;
+                trEn.DateMaj = DateTime.UtcNow;
             }
-            trEn.Titre = dto.TitreEn;
-            trEn.Contenu = dto.ContenuEn;
-            trEn.MetaTitre = dto.MetaTitreEn;
-            trEn.MetaDescription = dto.MetaDescriptionEn;
-            trEn.DateMaj = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
 
